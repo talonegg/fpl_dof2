@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "element_summary",
+  "key": "225",
+  "url": "https://fantasy.premierleague.com/api/element-summary/225/",
+  "http_status": 200,
+  "fetched_at": "2026-12-01T01:51:49.022810Z",
+  "sha256": "d67ec9c549c257fd821cf7dd3a6c450104807a28bbfb1820ffb0f79e6bc7f4bc",
+  "bytes": 16167,
+  "content_encoding": "gzip",
+  "run_id": "20261201T015149Z-8b764966",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}
