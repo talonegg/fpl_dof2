@@ -1,8 +1,8 @@
 {
   "gameweek": 14,
-  "run_id": "20261204T190631Z-dc123117",
-  "recorded_at": "2026-12-04T19:06:31.747744Z",
-  "trigger": "change:status,odds,results",
+  "run_id": "20261205T014625Z-2865b301",
+  "recorded_at": "2026-12-05T01:46:25.891337Z",
+  "trigger": "change:prices",
   "advised": {
     "gameweek": 14,
     "squad": [
@@ -53,7 +53,7 @@
     "hit_points": 0,
     "net_expected_points": 36.6313,
     "gain_over_roll": 1.6321,
-    "bank_after": 1.5,
+    "bank_after": 1.3,
     "moves": [
       {
         "out": {
@@ -66,7 +66,7 @@
         "in": {
           "player_id": 366,
           "web_name": "Wirtz",
-          "price": 7.8,
+          "price": 7.9,
           "xp_next": 3.518,
           "form_points_per_match": 8.667
         }
@@ -82,7 +82,7 @@
         "in": {
           "player_id": 453,
           "web_name": "Barnes",
-          "price": 6.2,
+          "price": 6.3,
           "xp_next": 2.976,
           "form_points_per_match": 7.167
         }
@@ -102,7 +102,7 @@
         "net_expected_points": 36.16,
         "gain_over_roll": 1.16,
         "moves": [
-          "Rogers (\u00a38.0m) -> Wirtz (\u00a37.8m)"
+          "Rogers (\u00a38.0m) -> Wirtz (\u00a37.9m)"
         ]
       },
       {
@@ -111,8 +111,8 @@
         "net_expected_points": 36.63,
         "gain_over_roll": 1.63,
         "moves": [
-          "Rice (\u00a37.4m) -> Wirtz (\u00a37.8m)",
-          "Rogers (\u00a38.0m) -> Barnes (\u00a36.2m)"
+          "Rice (\u00a37.4m) -> Wirtz (\u00a37.9m)",
+          "Rogers (\u00a38.0m) -> Barnes (\u00a36.3m)"
         ]
       }
     ],
@@ -150,7 +150,7 @@
             "player_in_id": 366,
             "player_in_name": "Wirtz",
             "selling_price": 8.0,
-            "buying_price": 7.8
+            "buying_price": 7.9
           }
         ],
         "starting": [
@@ -182,7 +182,7 @@
             "player_in_id": 366,
             "player_in_name": "Wirtz",
             "selling_price": 7.4,
-            "buying_price": 7.8
+            "buying_price": 7.9
           },
           {
             "player_out_id": 40,
@@ -190,7 +190,7 @@
             "player_in_id": 453,
             "player_in_name": "Barnes",
             "selling_price": 8.0,
-            "buying_price": 6.2
+            "buying_price": 6.3
           }
         ],
         "starting": [
@@ -246,7 +246,7 @@
               "player_in_id": 366,
               "player_in_name": "Wirtz",
               "selling_price": 8.0,
-              "buying_price": 7.8
+              "buying_price": 7.9
             }
           ],
           "starting": [
@@ -278,7 +278,7 @@
               "player_in_id": 366,
               "player_in_name": "Wirtz",
               "selling_price": 7.4,
-              "buying_price": 7.8
+              "buying_price": 7.9
             },
             {
               "player_out_id": 40,
@@ -286,7 +286,7 @@
               "player_in_id": 453,
               "player_in_name": "Barnes",
               "selling_price": 8.0,
-              "buying_price": 6.2
+              "buying_price": 6.3
             }
           ],
           "starting": [
@@ -318,8 +318,8 @@
     "entry_id": 4529900,
     "as_of_gameweek": 13,
     "bank": 0.1,
-    "sell_value": 100.6,
-    "budget": 100.7,
+    "sell_value": 100.7,
+    "budget": 100.8,
     "free_transfers": 5,
     "chips_used": [
       "wildcard"
@@ -333,8 +333,8 @@
         "id": "c3",
         "digest": "dd76f6b7f0c347f51071de57e039be3713cab42c7ea1985071e74f60512038b7"
       },
-      "as_of": "2026-12-04T19:06:31.747744Z",
-      "trigger": "change:status,odds,results",
+      "as_of": "2026-12-05T01:46:25.891337Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 14,
         "squad": [
@@ -385,7 +385,7 @@
         "hit_points": 0,
         "net_expected_points": 36.6313,
         "gain_over_roll": 1.6321,
-        "bank_after": 1.5,
+        "bank_after": 1.3,
         "moves": [
           {
             "out": {
@@ -398,7 +398,7 @@
             "in": {
               "player_id": 366,
               "web_name": "Wirtz",
-              "price": 7.8,
+              "price": 7.9,
               "xp_next": 3.518,
               "form_points_per_match": 8.667
             }
@@ -414,7 +414,7 @@
             "in": {
               "player_id": 453,
               "web_name": "Barnes",
-              "price": 6.2,
+              "price": 6.3,
               "xp_next": 2.976,
               "form_points_per_match": 7.167
             }
@@ -434,7 +434,7 @@
             "net_expected_points": 36.16,
             "gain_over_roll": 1.16,
             "moves": [
-              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.8m)"
+              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.9m)"
             ]
           },
           {
@@ -443,8 +443,8 @@
             "net_expected_points": 36.63,
             "gain_over_roll": 1.63,
             "moves": [
-              "Rice (\u00a37.4m) -> Wirtz (\u00a37.8m)",
-              "Rogers (\u00a38.0m) -> Barnes (\u00a36.2m)"
+              "Rice (\u00a37.4m) -> Wirtz (\u00a37.9m)",
+              "Rogers (\u00a38.0m) -> Barnes (\u00a36.3m)"
             ]
           }
         ],
@@ -482,7 +482,7 @@
                 "player_in_id": 366,
                 "player_in_name": "Wirtz",
                 "selling_price": 8.0,
-                "buying_price": 7.8
+                "buying_price": 7.9
               }
             ],
             "starting": [
@@ -514,7 +514,7 @@
                 "player_in_id": 366,
                 "player_in_name": "Wirtz",
                 "selling_price": 7.4,
-                "buying_price": 7.8
+                "buying_price": 7.9
               },
               {
                 "player_out_id": 40,
@@ -522,7 +522,7 @@
                 "player_in_id": 453,
                 "player_in_name": "Barnes",
                 "selling_price": 8.0,
-                "buying_price": 6.2
+                "buying_price": 6.3
               }
             ],
             "starting": [
@@ -578,7 +578,7 @@
                   "player_in_id": 366,
                   "player_in_name": "Wirtz",
                   "selling_price": 8.0,
-                  "buying_price": 7.8
+                  "buying_price": 7.9
                 }
               ],
               "starting": [
@@ -610,7 +610,7 @@
                   "player_in_id": 366,
                   "player_in_name": "Wirtz",
                   "selling_price": 7.4,
-                  "buying_price": 7.8
+                  "buying_price": 7.9
                 },
                 {
                   "player_out_id": 40,
@@ -618,7 +618,7 @@
                   "player_in_id": 453,
                   "player_in_name": "Barnes",
                   "selling_price": 8.0,
-                  "buying_price": 6.2
+                  "buying_price": 6.3
                 }
               ],
               "starting": [
@@ -653,8 +653,8 @@
         "id": "a",
         "digest": "e92df0c93a4bd13a135e1d862dde1bfa8b084f4040373e55e045ba364a344d3c"
       },
-      "as_of": "2026-12-04T19:06:31.747744Z",
-      "trigger": "change:status,odds,results",
+      "as_of": "2026-12-05T01:46:25.891337Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 14,
         "squad": [
@@ -679,8 +679,8 @@
           411,
           334,
           4,
-          94,
           68,
+          94,
           124,
           40,
           379,
@@ -696,16 +696,16 @@
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-4-3",
-        "expected_points": 55.085
+        "expected_points": 55.131
       },
       "recommendation": {
-        "rationale": "2 free transfer(s) gain 2.84 expected points",
+        "rationale": "2 free transfer(s) gain 2.86 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 55.0854,
-        "gain_over_roll": 2.8404,
-        "bank_after": 1.3,
+        "net_expected_points": 55.1308,
+        "gain_over_roll": 2.8557,
+        "bank_after": 1.4,
         "moves": [
           {
             "out": {
@@ -718,8 +718,8 @@
             "in": {
               "player_id": 94,
               "web_name": "Schade",
-              "price": 6.0,
-              "xp_next": 4.569,
+              "price": 5.9,
+              "xp_next": 4.584,
               "form_points_per_match": 2.5
             }
           },
@@ -744,26 +744,26 @@
           {
             "transfers": 0,
             "hit_points": 0,
-            "net_expected_points": 52.24,
+            "net_expected_points": 52.28,
             "gain_over_roll": 0.0,
             "moves": []
           },
           {
             "transfers": 1,
             "hit_points": 0,
-            "net_expected_points": 53.47,
-            "gain_over_roll": 1.23,
+            "net_expected_points": 53.52,
+            "gain_over_roll": 1.24,
             "moves": [
-              "Rice (\u00a37.4m) -> Schade (\u00a36.0m)"
+              "Rice (\u00a37.4m) -> Schade (\u00a35.9m)"
             ]
           },
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 55.09,
-            "gain_over_roll": 2.84,
+            "net_expected_points": 55.13,
+            "gain_over_roll": 2.86,
             "moves": [
-              "Rice (\u00a37.4m) -> Schade (\u00a36.0m)",
+              "Rice (\u00a37.4m) -> Schade (\u00a35.9m)",
               "De Cuyper (\u00a35.1m) -> Muharemovi\u0107 (\u00a35.3m)"
             ]
           }
@@ -788,9 +788,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 52.24,
+            "points_before_hits": 52.28,
             "hit_points": 0,
-            "net_points": 52.24,
+            "net_points": 52.28,
             "gain_over_roll": 0.0
           },
           "optimal_single": {
@@ -802,15 +802,15 @@
                 "player_in_id": 94,
                 "player_in_name": "Schade",
                 "selling_price": 7.4,
-                "buying_price": 6.0
+                "buying_price": 5.9
               }
             ],
             "starting": [
               79,
               411,
               4,
-              94,
               68,
+              94,
               124,
               40,
               379,
@@ -820,10 +820,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 53.47,
+            "points_before_hits": 53.52,
             "hit_points": 0,
-            "net_points": 53.47,
-            "gain_over_roll": 1.23
+            "net_points": 53.52,
+            "gain_over_roll": 1.24
           },
           "optimal_overall": {
             "transfers_count": 2,
@@ -834,7 +834,7 @@
                 "player_in_id": 94,
                 "player_in_name": "Schade",
                 "selling_price": 7.4,
-                "buying_price": 6.0
+                "buying_price": 5.9
               },
               {
                 "player_out_id": 115,
@@ -850,8 +850,8 @@
               411,
               334,
               4,
-              94,
               68,
+              94,
               124,
               40,
               379,
@@ -860,10 +860,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 55.09,
+            "points_before_hits": 55.13,
             "hit_points": 0,
-            "net_points": 55.09,
-            "gain_over_roll": 2.84
+            "net_points": 55.13,
+            "gain_over_roll": 2.86
           },
           "all_options": [
             {
@@ -884,9 +884,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 52.24,
+              "points_before_hits": 52.28,
               "hit_points": 0,
-              "net_points": 52.24,
+              "net_points": 52.28,
               "gain_over_roll": 0.0
             },
             {
@@ -898,15 +898,15 @@
                   "player_in_id": 94,
                   "player_in_name": "Schade",
                   "selling_price": 7.4,
-                  "buying_price": 6.0
+                  "buying_price": 5.9
                 }
               ],
               "starting": [
                 79,
                 411,
                 4,
-                94,
                 68,
+                94,
                 124,
                 40,
                 379,
@@ -916,10 +916,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 53.47,
+              "points_before_hits": 53.52,
               "hit_points": 0,
-              "net_points": 53.47,
-              "gain_over_roll": 1.23
+              "net_points": 53.52,
+              "gain_over_roll": 1.24
             },
             {
               "transfers_count": 2,
@@ -930,7 +930,7 @@
                   "player_in_id": 94,
                   "player_in_name": "Schade",
                   "selling_price": 7.4,
-                  "buying_price": 6.0
+                  "buying_price": 5.9
                 },
                 {
                   "player_out_id": 115,
@@ -946,8 +946,8 @@
                 411,
                 334,
                 4,
-                94,
                 68,
+                94,
                 124,
                 40,
                 379,
@@ -956,10 +956,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 55.09,
+              "points_before_hits": 55.13,
               "hit_points": 0,
-              "net_points": 55.09,
-              "gain_over_roll": 2.84
+              "net_points": 55.13,
+              "gain_over_roll": 2.86
             }
           ]
         },
@@ -973,8 +973,8 @@
         "id": "a_odds",
         "digest": "d5b167eee9fc401ad70ee23ff45f8fe3a3a2f864524f41f28b07f545ee21fb71"
       },
-      "as_of": "2026-12-04T19:06:31.747744Z",
-      "trigger": "change:status,odds,results",
+      "as_of": "2026-12-05T01:46:25.891337Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 14,
         "squad": [
@@ -1016,16 +1016,16 @@
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-4-3",
-        "expected_points": 59.292
+        "expected_points": 59.297
       },
       "recommendation": {
-        "rationale": "2 free transfer(s) gain 4.33 expected points",
+        "rationale": "2 free transfer(s) gain 4.25 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 59.2922,
-        "gain_over_roll": 3.8924,
-        "bank_after": 0.5,
+        "net_expected_points": 59.2969,
+        "gain_over_roll": 3.8521,
+        "bank_after": 0.4,
         "moves": [
           {
             "out": {
@@ -1038,8 +1038,8 @@
             "in": {
               "player_id": 453,
               "web_name": "Barnes",
-              "price": 6.2,
-              "xp_next": 5.945,
+              "price": 6.3,
+              "xp_next": 5.905,
               "form_points_per_match": 7.167
             }
           },
@@ -1064,7 +1064,7 @@
           {
             "transfers": 0,
             "hit_points": 0,
-            "net_expected_points": 55.4,
+            "net_expected_points": 55.44,
             "gain_over_roll": 0.0,
             "moves": []
           },
@@ -1072,18 +1072,18 @@
             "transfers": 1,
             "hit_points": 0,
             "net_expected_points": 57.74,
-            "gain_over_roll": 2.34,
+            "gain_over_roll": 2.3,
             "moves": [
-              "Rice (\u00a37.4m) -> Barnes (\u00a36.2m)"
+              "Rice (\u00a37.4m) -> Barnes (\u00a36.3m)"
             ]
           },
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 59.29,
-            "gain_over_roll": 3.89,
+            "net_expected_points": 59.3,
+            "gain_over_roll": 3.85,
             "moves": [
-              "Rice (\u00a37.4m) -> Barnes (\u00a36.2m)",
+              "Rice (\u00a37.4m) -> Barnes (\u00a36.3m)",
               "Justin (\u00a34.5m) -> Muharemovi\u0107 (\u00a35.3m)"
             ]
           }
@@ -1108,9 +1108,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 55.4,
+            "points_before_hits": 55.44,
             "hit_points": 0,
-            "net_points": 55.4,
+            "net_points": 55.44,
             "gain_over_roll": 0.0
           },
           "optimal_single": {
@@ -1122,7 +1122,7 @@
                 "player_in_id": 453,
                 "player_in_name": "Barnes",
                 "selling_price": 7.4,
-                "buying_price": 6.2
+                "buying_price": 6.3
               }
             ],
             "starting": [
@@ -1143,7 +1143,7 @@
             "points_before_hits": 57.74,
             "hit_points": 0,
             "net_points": 57.74,
-            "gain_over_roll": 2.34
+            "gain_over_roll": 2.3
           },
           "optimal_overall": {
             "transfers_count": 2,
@@ -1154,7 +1154,7 @@
                 "player_in_id": 453,
                 "player_in_name": "Barnes",
                 "selling_price": 7.4,
-                "buying_price": 6.2
+                "buying_price": 6.3
               },
               {
                 "player_out_id": 332,
@@ -1180,10 +1180,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 59.29,
+            "points_before_hits": 59.3,
             "hit_points": 0,
-            "net_points": 59.29,
-            "gain_over_roll": 3.89
+            "net_points": 59.3,
+            "gain_over_roll": 3.85
           },
           "all_options": [
             {
@@ -1204,9 +1204,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 55.4,
+              "points_before_hits": 55.44,
               "hit_points": 0,
-              "net_points": 55.4,
+              "net_points": 55.44,
               "gain_over_roll": 0.0
             },
             {
@@ -1218,7 +1218,7 @@
                   "player_in_id": 453,
                   "player_in_name": "Barnes",
                   "selling_price": 7.4,
-                  "buying_price": 6.2
+                  "buying_price": 6.3
                 }
               ],
               "starting": [
@@ -1239,7 +1239,7 @@
               "points_before_hits": 57.74,
               "hit_points": 0,
               "net_points": 57.74,
-              "gain_over_roll": 2.34
+              "gain_over_roll": 2.3
             },
             {
               "transfers_count": 2,
@@ -1250,7 +1250,7 @@
                   "player_in_id": 453,
                   "player_in_name": "Barnes",
                   "selling_price": 7.4,
-                  "buying_price": 6.2
+                  "buying_price": 6.3
                 },
                 {
                   "player_out_id": 332,
@@ -1276,10 +1276,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 59.29,
+              "points_before_hits": 59.3,
               "hit_points": 0,
-              "net_points": 59.29,
-              "gain_over_roll": 3.89
+              "net_points": 59.3,
+              "gain_over_roll": 3.85
             }
           ]
         },
@@ -1293,8 +1293,8 @@
         "id": "c1",
         "digest": "085155ad15a599ef0996f6e989338907d002bceaf6f90f9fc33bff0e0aff46d0"
       },
-      "as_of": "2026-12-04T19:06:31.747744Z",
-      "trigger": "change:status,odds,results",
+      "as_of": "2026-12-05T01:46:25.891337Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 14,
         "squad": [
@@ -1336,16 +1336,16 @@
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-4-3",
-        "expected_points": 58.833
+        "expected_points": 58.574
       },
       "recommendation": {
-        "rationale": "2 free transfer(s) gain 4.26 expected points",
+        "rationale": "2 free transfer(s) gain 4.00 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 58.8334,
-        "gain_over_roll": 4.2633,
-        "bank_after": 1.1,
+        "net_expected_points": 58.5743,
+        "gain_over_roll": 4.0042,
+        "bank_after": 1.0,
         "moves": [
           {
             "out": {
@@ -1358,8 +1358,8 @@
             "in": {
               "player_id": 453,
               "web_name": "Barnes",
-              "price": 6.2,
-              "xp_next": 5.697,
+              "price": 6.3,
+              "xp_next": 5.438,
               "form_points_per_match": 7.167
             }
           },
@@ -1391,19 +1391,19 @@
           {
             "transfers": 1,
             "hit_points": 0,
-            "net_expected_points": 56.86,
-            "gain_over_roll": 2.29,
+            "net_expected_points": 56.6,
+            "gain_over_roll": 2.03,
             "moves": [
-              "Rice (\u00a37.4m) -> Barnes (\u00a36.2m)"
+              "Rice (\u00a37.4m) -> Barnes (\u00a36.3m)"
             ]
           },
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 58.83,
-            "gain_over_roll": 4.26,
+            "net_expected_points": 58.57,
+            "gain_over_roll": 4.0,
             "moves": [
-              "Rice (\u00a37.4m) -> Barnes (\u00a36.2m)",
+              "Rice (\u00a37.4m) -> Barnes (\u00a36.3m)",
               "De Cuyper (\u00a35.1m) -> Muharemovi\u0107 (\u00a35.3m)"
             ]
           }
@@ -1442,7 +1442,7 @@
                 "player_in_id": 453,
                 "player_in_name": "Barnes",
                 "selling_price": 7.4,
-                "buying_price": 6.2
+                "buying_price": 6.3
               }
             ],
             "starting": [
@@ -1460,10 +1460,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 56.86,
+            "points_before_hits": 56.6,
             "hit_points": 0,
-            "net_points": 56.86,
-            "gain_over_roll": 2.29
+            "net_points": 56.6,
+            "gain_over_roll": 2.03
           },
           "optimal_overall": {
             "transfers_count": 2,
@@ -1474,7 +1474,7 @@
                 "player_in_id": 453,
                 "player_in_name": "Barnes",
                 "selling_price": 7.4,
-                "buying_price": 6.2
+                "buying_price": 6.3
               },
               {
                 "player_out_id": 115,
@@ -1500,10 +1500,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 58.83,
+            "points_before_hits": 58.57,
             "hit_points": 0,
-            "net_points": 58.83,
-            "gain_over_roll": 4.26
+            "net_points": 58.57,
+            "gain_over_roll": 4.0
           },
           "all_options": [
             {
@@ -1538,7 +1538,7 @@
                   "player_in_id": 453,
                   "player_in_name": "Barnes",
                   "selling_price": 7.4,
-                  "buying_price": 6.2
+                  "buying_price": 6.3
                 }
               ],
               "starting": [
@@ -1556,10 +1556,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 56.86,
+              "points_before_hits": 56.6,
               "hit_points": 0,
-              "net_points": 56.86,
-              "gain_over_roll": 2.29
+              "net_points": 56.6,
+              "gain_over_roll": 2.03
             },
             {
               "transfers_count": 2,
@@ -1570,7 +1570,7 @@
                   "player_in_id": 453,
                   "player_in_name": "Barnes",
                   "selling_price": 7.4,
-                  "buying_price": 6.2
+                  "buying_price": 6.3
                 },
                 {
                   "player_out_id": 115,
@@ -1596,10 +1596,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 58.83,
+              "points_before_hits": 58.57,
               "hit_points": 0,
-              "net_points": 58.83,
-              "gain_over_roll": 4.26
+              "net_points": 58.57,
+              "gain_over_roll": 4.0
             }
           ]
         },
@@ -1613,8 +1613,8 @@
         "id": "engine",
         "digest": "b6f3ba709e6a8b6f441e594296e20cb9b34054a59144710372849bd9324a7c85"
       },
-      "as_of": "2026-12-04T19:06:31.747744Z",
-      "trigger": "change:status,odds,results",
+      "as_of": "2026-12-05T01:46:25.891337Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 14,
         "squad": [
@@ -1665,7 +1665,7 @@
         "hit_points": 0,
         "net_expected_points": 42.6837,
         "gain_over_roll": 1.7466,
-        "bank_after": 1.5,
+        "bank_after": 1.4,
         "moves": [
           {
             "out": {
@@ -1678,7 +1678,7 @@
             "in": {
               "player_id": 453,
               "web_name": "Barnes",
-              "price": 6.2,
+              "price": 6.3,
               "xp_next": 3.306,
               "form_points_per_match": 7.167
             }
@@ -1714,7 +1714,7 @@
             "net_expected_points": 42.2,
             "gain_over_roll": 1.26,
             "moves": [
-              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.8m)"
+              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.9m)"
             ]
           },
           {
@@ -1723,7 +1723,7 @@
             "net_expected_points": 42.68,
             "gain_over_roll": 1.75,
             "moves": [
-              "Rogers (\u00a38.0m) -> Barnes (\u00a36.2m)",
+              "Rogers (\u00a38.0m) -> Barnes (\u00a36.3m)",
               "Smith (\u00a34.5m) -> Thiaw (\u00a34.9m)"
             ]
           }
@@ -1762,7 +1762,7 @@
                 "player_in_id": 366,
                 "player_in_name": "Wirtz",
                 "selling_price": 8.0,
-                "buying_price": 7.8
+                "buying_price": 7.9
               }
             ],
             "starting": [
@@ -1794,7 +1794,7 @@
                 "player_in_id": 453,
                 "player_in_name": "Barnes",
                 "selling_price": 8.0,
-                "buying_price": 6.2
+                "buying_price": 6.3
               },
               {
                 "player_out_id": 64,
@@ -1858,7 +1858,7 @@
                   "player_in_id": 366,
                   "player_in_name": "Wirtz",
                   "selling_price": 8.0,
-                  "buying_price": 7.8
+                  "buying_price": 7.9
                 }
               ],
               "starting": [
@@ -1890,7 +1890,7 @@
                   "player_in_id": 453,
                   "player_in_name": "Barnes",
                   "selling_price": 8.0,
-                  "buying_price": 6.2
+                  "buying_price": 6.3
                 },
                 {
                   "player_out_id": 64,
@@ -1933,8 +1933,8 @@
         "id": "c3_e2",
         "digest": "60592986c7c896745bdbe6b30870770a3483b235e2c456a79d1b093474cff09d"
       },
-      "as_of": "2026-12-04T19:06:31.747744Z",
-      "trigger": "change:status,odds,results",
+      "as_of": "2026-12-05T01:46:25.891337Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 14,
         "squad": [
@@ -1985,7 +1985,7 @@
         "hit_points": 0,
         "net_expected_points": 34.9858,
         "gain_over_roll": 1.9522,
-        "bank_after": 1.5,
+        "bank_after": 1.4,
         "moves": [
           {
             "out": {
@@ -2014,7 +2014,7 @@
             "in": {
               "player_id": 366,
               "web_name": "Wirtz",
-              "price": 7.8,
+              "price": 7.9,
               "xp_next": 3.515,
               "form_points_per_match": 8.667
             }
@@ -2034,7 +2034,7 @@
             "net_expected_points": 34.31,
             "gain_over_roll": 1.28,
             "moves": [
-              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.8m)"
+              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.9m)"
             ]
           },
           {
@@ -2044,7 +2044,7 @@
             "gain_over_roll": 1.95,
             "moves": [
               "Rice (\u00a37.4m) -> O.Dango (\u00a36.2m)",
-              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.8m)"
+              "Rogers (\u00a38.0m) -> Wirtz (\u00a37.9m)"
             ]
           }
         ],
@@ -2082,7 +2082,7 @@
                 "player_in_id": 366,
                 "player_in_name": "Wirtz",
                 "selling_price": 8.0,
-                "buying_price": 7.8
+                "buying_price": 7.9
               }
             ],
             "starting": [
@@ -2122,7 +2122,7 @@
                 "player_in_id": 366,
                 "player_in_name": "Wirtz",
                 "selling_price": 8.0,
-                "buying_price": 7.8
+                "buying_price": 7.9
               }
             ],
             "starting": [
@@ -2178,7 +2178,7 @@
                   "player_in_id": 366,
                   "player_in_name": "Wirtz",
                   "selling_price": 8.0,
-                  "buying_price": 7.8
+                  "buying_price": 7.9
                 }
               ],
               "starting": [
@@ -2218,7 +2218,7 @@
                   "player_in_id": 366,
                   "player_in_name": "Wirtz",
                   "selling_price": 8.0,
-                  "buying_price": 7.8
+                  "buying_price": 7.9
                 }
               ],
               "starting": [
