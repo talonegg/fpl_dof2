@@ -1,0 +1,1372 @@
+[
+ {
+  "contract_version": 1,
+  "season": "2026/27",
+  "kind": "in_sample",
+  "caveat": "In-sample: today's models replayed on past gameweeks; not evidence of skill. Each model, with the weights it is fitted with today, plays 2026/27 from GW1 on its own squad, picked under the budget, with its own transfers, hits and chips, on the features, prices and fixtures known at each deadline. The evidence is the ladder of each model's advice on your squad and the backtest.",
+  "champion": "c3",
+  "provenance": {
+   "run_id": "20261209T015139Z-10a3c3ce",
+   "config_digest": "544401f19162a6adb2d6e199067b5126f0116fc7f7ad4f4291bb087f9a06c69b",
+   "simulator": "fpl_dof.factory.as_if_played: each strategy's live forecast, fitted once on everything knowable now, replayed at every finished deadline (ORC-13, DL-97)",
+   "scorer": "rules/realised.py, the one realised-points scorer (ORC-04)",
+   "settings": "in-sample: today's weights; a from-scratch squad under the budget at the first gameweek played, the start-probability floor relaxed if it cannot be met; the decision engine's week, or the plan's when it plays a chip; features, prices and fixtures as known at each deadline; no availability news, which is not recorded per deadline"
+  },
+  "bootstrap": {
+   "draws": 2000,
+   "seed": 0,
+   "unit": "gameweek",
+   "level": 0.95
+  },
+  "models": [
+   {
+    "id": "c3",
+    "label": "Champion (C3)",
+    "role": "champion",
+    "available": true,
+    "unavailable_reason": null
+   },
+   {
+    "id": "a",
+    "label": "Model A",
+    "role": "challenger",
+    "available": true,
+    "unavailable_reason": null
+   },
+   {
+    "id": "a_odds",
+    "label": "A + odds",
+    "role": "challenger",
+    "available": false,
+    "unavailable_reason": "today's fit could not be replayed: MissingOddsError: no match odds knowable before the gameweek 15 deadline"
+   },
+   {
+    "id": "c1",
+    "label": "Challenger (C1)",
+    "role": "challenger",
+    "available": true,
+    "unavailable_reason": null
+   },
+   {
+    "id": "engine",
+    "label": "Engine",
+    "role": "challenger",
+    "available": true,
+    "unavailable_reason": null
+   },
+   {
+    "id": "c3_e2",
+    "label": "C3 with rating shrinkage (E2)",
+    "role": "experiment",
+    "available": true,
+    "unavailable_reason": null
+   }
+  ],
+  "gameweeks": [
+   {
+    "gameweek": 1,
+    "models": {
+     "a": {
+      "points": 23.0,
+      "points_before_hits": 23.0,
+      "hit_points": 0.0,
+      "n_transfers": 0,
+      "transfers": [],
+      "captain": "Haaland",
+      "vice_captain": "Raya",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 23.0,
+      "rank": 2,
+      "cumulative_rank": 2
+     },
+     "c1": {
+      "points": 45.0,
+      "points_before_hits": 45.0,
+      "hit_points": 0.0,
+      "n_transfers": 0,
+      "transfers": [],
+      "captain": "B.Fernandes",
+      "vice_captain": "Saka",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 45.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     }
+    },
+    "unavailable": {
+     "c3": "ColdStartError: no feature row could be built at 2026-08-21",
+     "engine": "ColdStartError: no feature row could be built at 2026-08-21",
+     "c3_e2": "ColdStartError: no feature row could be built at 2026-08-21"
+    }
+   },
+   {
+    "gameweek": 2,
+    "models": {
+     "c3": {
+      "points": 39.0,
+      "points_before_hits": 39.0,
+      "hit_points": 0.0,
+      "n_transfers": 0,
+      "transfers": [],
+      "captain": "Guéhi",
+      "vice_captain": "Senesi",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 39.0,
+      "rank": 4,
+      "cumulative_rank": 4
+     },
+     "a": {
+      "points": 94.0,
+      "points_before_hits": 98.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Garner → B.Fernandes",
+       "Haaland → Isak"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Raya",
+      "captain_points": 23.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 117.0,
+      "rank": 2,
+      "cumulative_rank": 2
+     },
+     "c1": {
+      "points": 108.0,
+      "points_before_hits": 108.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Disasi → Dedić"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Saka",
+      "captain_points": 23.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 153.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "engine": {
+      "points": 38.0,
+      "points_before_hits": 38.0,
+      "hit_points": 0.0,
+      "n_transfers": 0,
+      "transfers": [],
+      "captain": "Kinsky",
+      "vice_captain": "Senesi",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 38.0,
+      "rank": 5,
+      "cumulative_rank": 5
+     },
+     "c3_e2": {
+      "points": 50.0,
+      "points_before_hits": 50.0,
+      "hit_points": 0.0,
+      "n_transfers": 0,
+      "transfers": [],
+      "captain": "Isak",
+      "vice_captain": "Rogers",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 50.0,
+      "rank": 3,
+      "cumulative_rank": 3
+     }
+    }
+   },
+   {
+    "gameweek": 3,
+    "models": {
+     "c3": {
+      "points": 46.0,
+      "points_before_hits": 46.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Senesi → Kayode"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 85.0,
+      "rank": 3,
+      "cumulative_rank": 4
+     },
+     "a": {
+      "points": 68.0,
+      "points_before_hits": 72.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Enzo → Janelt",
+       "Rodon → Vuskovic"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Semenyo",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 185.0,
+      "rank": 2,
+      "cumulative_rank": 2
+     },
+     "c1": {
+      "points": 80.0,
+      "points_before_hits": 80.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Dedić → Giles"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 233.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "engine": {
+      "points": 46.0,
+      "points_before_hits": 46.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Senesi → Kayode"
+      ],
+      "captain": "Kelleher",
+      "vice_captain": "Kayode",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 84.0,
+      "rank": 3,
+      "cumulative_rank": 5
+     },
+     "c3_e2": {
+      "points": 46.0,
+      "points_before_hits": 46.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Senesi → Kayode"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 96.0,
+      "rank": 3,
+      "cumulative_rank": 3
+     }
+    }
+   },
+   {
+    "gameweek": 4,
+    "models": {
+     "c3": {
+      "points": 63.0,
+      "points_before_hits": 63.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Guéhi → Calafiori"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 148.0,
+      "rank": 4,
+      "cumulative_rank": 4
+     },
+     "a": {
+      "points": 84.0,
+      "points_before_hits": 88.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Thiago → Calvert-Lewin",
+       "B.Fernandes → Groß"
+      ],
+      "captain": "Raya",
+      "vice_captain": "Semenyo",
+      "captain_points": 14.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 269.0,
+      "rank": 1,
+      "cumulative_rank": 2
+     },
+     "c1": {
+      "points": 65.0,
+      "points_before_hits": 65.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Shaw → De Cuyper"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 298.0,
+      "rank": 3,
+      "cumulative_rank": 1
+     },
+     "engine": {
+      "points": 62.0,
+      "points_before_hits": 62.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Guéhi → Calafiori"
+      ],
+      "captain": "Kinsky",
+      "vice_captain": "Calafiori",
+      "captain_points": 7.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 146.0,
+      "rank": 5,
+      "cumulative_rank": 5
+     },
+     "c3_e2": {
+      "points": 68.0,
+      "points_before_hits": 68.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Kayode → Calafiori"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 164.0,
+      "rank": 2,
+      "cumulative_rank": 3
+     }
+    }
+   },
+   {
+    "gameweek": 5,
+    "models": {
+     "c3": {
+      "points": 39.0,
+      "points_before_hits": 39.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Kelleher → Donnarumma"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 187.0,
+      "rank": 3,
+      "cumulative_rank": 4
+     },
+     "a": {
+      "points": 103.0,
+      "points_before_hits": 107.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Calvert-Lewin → Brobbey",
+       "Hume → Hall"
+      ],
+      "captain": "Semenyo",
+      "vice_captain": "Gibbs-White",
+      "captain_points": 17.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 372.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 74.0,
+      "points_before_hits": 74.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Giles → Thomas"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Saka",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 372.0,
+      "rank": 2,
+      "cumulative_rank": 1
+     },
+     "engine": {
+      "points": 39.0,
+      "points_before_hits": 39.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Kelleher → Donnarumma"
+      ],
+      "captain": "Donnarumma",
+      "vice_captain": "De Cuyper",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 185.0,
+      "rank": 3,
+      "cumulative_rank": 5
+     },
+     "c3_e2": {
+      "points": 36.0,
+      "points_before_hits": 36.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Kelleher → Donnarumma"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 200.0,
+      "rank": 5,
+      "cumulative_rank": 3
+     }
+    }
+   },
+   {
+    "gameweek": 6,
+    "models": {
+     "c3": {
+      "points": 68.0,
+      "points_before_hits": 68.0,
+      "hit_points": 0.0,
+      "n_transfers": 11,
+      "transfers": [
+       "Rogers → Ødegaard",
+       "Lewis-Potter → Tavernier",
+       "Kayode → Verbruggen",
+       "Costinha → Van Hecke",
+       "Hinshelwood → Egan",
+       "Nketiah → Ajayi",
+       "Emersonn → Trafford",
+       "Szoboszlai → Cherki",
+       "Donnarumma → Haaland",
+       "Kinsky → Isidor",
+       "Robertson → Yalcouyé"
+      ],
+      "captain": "Verbruggen",
+      "vice_captain": "De Cuyper",
+      "captain_points": 9.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 255.0,
+      "rank": 1,
+      "cumulative_rank": 3,
+      "chip": "wildcard"
+     },
+     "a": {
+      "points": 60.0,
+      "points_before_hits": 60.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Disasi → De Cuyper"
+      ],
+      "captain": "Raya",
+      "vice_captain": "Semenyo",
+      "captain_points": 3.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 432.0,
+      "rank": 2,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 57.0,
+      "points_before_hits": 57.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Van Hecke → Vuskovic"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 429.0,
+      "rank": 4,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 60.0,
+      "points_before_hits": 60.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Kayode → Egan"
+      ],
+      "captain": "De Cuyper",
+      "vice_captain": "Costinha",
+      "captain_points": 15.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 245.0,
+      "rank": 2,
+      "cumulative_rank": 5
+     },
+     "c3_e2": {
+      "points": 51.0,
+      "points_before_hits": 51.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Donnarumma → Tzolakis"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 251.0,
+      "rank": 5,
+      "cumulative_rank": 4
+     }
+    }
+   },
+   {
+    "gameweek": 7,
+    "models": {
+     "c3": {
+      "points": 74.0,
+      "points_before_hits": 74.0,
+      "hit_points": 0.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Ajayi → Barry",
+       "Isak → Silva"
+      ],
+      "captain": "Verbruggen",
+      "vice_captain": "Silva",
+      "captain_points": 6.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 329.0,
+      "rank": 2,
+      "cumulative_rank": 3,
+      "chip": "bboost"
+     },
+     "a": {
+      "points": 76.0,
+      "points_before_hits": 76.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Brobbey → Evanilson"
+      ],
+      "captain": "Raya",
+      "vice_captain": "Semenyo",
+      "captain_points": 9.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 508.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 53.0,
+      "points_before_hits": 53.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Mateta → Evanilson"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 482.0,
+      "rank": 4,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 54.0,
+      "points_before_hits": 54.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Robertson → Silva"
+      ],
+      "captain": "Kinsky",
+      "vice_captain": "Silva",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 299.0,
+      "rank": 3,
+      "cumulative_rank": 5
+     },
+     "c3_e2": {
+      "points": 52.0,
+      "points_before_hits": 52.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Robertson → Silva"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 3.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 303.0,
+      "rank": 5,
+      "cumulative_rank": 4
+     }
+    }
+   },
+   {
+    "gameweek": 8,
+    "models": {
+     "c3": {
+      "points": 65.0,
+      "points_before_hits": 65.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Van Hecke → Muharemović"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Saka",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 394.0,
+      "rank": 2,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 85.0,
+      "points_before_hits": 89.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Mitchell → Gabriel",
+       "Barry → N.Jackson"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Isak",
+      "captain_points": 17.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 593.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 43.0,
+      "points_before_hits": 47.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "De Cuyper → Muharemović",
+       "Vuskovic → Jacquet"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 0.0,
+      "vice_used": true,
+      "n_autosubs": 3,
+      "cumulative": 525.0,
+      "rank": 4,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 48.0,
+      "points_before_hits": 48.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Donnarumma → Trafford"
+      ],
+      "captain": "Trafford",
+      "vice_captain": "Calafiori",
+      "captain_points": 10.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 347.0,
+      "rank": 3,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 35.0,
+      "points_before_hits": 35.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Kinsky → Trafford"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Rogers",
+      "captain_points": 0.0,
+      "vice_used": true,
+      "n_autosubs": 1,
+      "cumulative": 338.0,
+      "rank": 5,
+      "cumulative_rank": 5
+     }
+    }
+   },
+   {
+    "gameweek": 9,
+    "models": {
+     "c3": {
+      "points": 54.0,
+      "points_before_hits": 54.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Trafford → Kelleher"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Calafiori",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 448.0,
+      "rank": 4,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 73.0,
+      "points_before_hits": 73.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Semenyo → Rudoni"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Raya",
+      "captain_points": 6.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 666.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 62.0,
+      "points_before_hits": 66.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Thomas → Van Hecke",
+       "Semenyo → E.Le Fée"
+      ],
+      "captain": "Palmer",
+      "vice_captain": "Cherki",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 587.0,
+      "rank": 2,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 62.0,
+      "points_before_hits": 62.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Nketiah → Haaland"
+      ],
+      "captain": "Kinsky",
+      "vice_captain": "Haaland",
+      "captain_points": 6.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 409.0,
+      "rank": 2,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 54.0,
+      "points_before_hits": 54.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Hinshelwood → Tavernier"
+      ],
+      "captain": "Saka",
+      "vice_captain": "Isak",
+      "captain_points": 0.0,
+      "vice_used": true,
+      "n_autosubs": 2,
+      "cumulative": 392.0,
+      "rank": 4,
+      "cumulative_rank": 5
+     }
+    }
+   },
+   {
+    "gameweek": 10,
+    "models": {
+     "c3": {
+      "points": 66.0,
+      "points_before_hits": 66.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Isidor → Evanilson"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Calafiori",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 514.0,
+      "rank": 3,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 92.0,
+      "points_before_hits": 92.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Isak → Barry"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Raya",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 758.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 80.0,
+      "points_before_hits": 80.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Saka → Rice"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 10.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 667.0,
+      "rank": 2,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 58.0,
+      "points_before_hits": 58.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Hinshelwood → Iwobi"
+      ],
+      "captain": "Trafford",
+      "vice_captain": "Calafiori",
+      "captain_points": 10.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 467.0,
+      "rank": 5,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 66.0,
+      "points_before_hits": 66.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Guéhi → Gabriel"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Rogers",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 458.0,
+      "rank": 3,
+      "cumulative_rank": 5
+     }
+    }
+   },
+   {
+    "gameweek": 11,
+    "models": {
+     "c3": {
+      "points": 48.0,
+      "points_before_hits": 48.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Muharemović → Van Hecke"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Calafiori",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 562.0,
+      "rank": 3,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 44.0,
+      "points_before_hits": 44.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Barry → McBurnie"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Raya",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 802.0,
+      "rank": 5,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 57.0,
+      "points_before_hits": 57.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Muharemović → Hill"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 724.0,
+      "rank": 1,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 52.0,
+      "points_before_hits": 52.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Szoboszlai → McGinn"
+      ],
+      "captain": "Kinsky",
+      "vice_captain": "Silva",
+      "captain_points": 7.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 519.0,
+      "rank": 2,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 45.0,
+      "points_before_hits": 45.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Emersonn → Evanilson"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Isak",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 503.0,
+      "rank": 4,
+      "cumulative_rank": 5
+     }
+    }
+   },
+   {
+    "gameweek": 12,
+    "models": {
+     "c3": {
+      "points": 64.0,
+      "points_before_hits": 64.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Egan → Robertson"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Cherki",
+      "captain_points": 9.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 626.0,
+      "rank": 2,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 77.0,
+      "points_before_hits": 77.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "N.Jackson → Wilson"
+      ],
+      "captain": "Gibbs-White",
+      "vice_captain": "Rice",
+      "captain_points": 13.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 879.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 60.0,
+      "points_before_hits": 60.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Mitchell → Ajer"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 4.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 784.0,
+      "rank": 3,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 42.0,
+      "points_before_hits": 42.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Emersonn → Evanilson"
+      ],
+      "captain": "Kinsky",
+      "vice_captain": "Evanilson",
+      "captain_points": 6.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 561.0,
+      "rank": 4,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 39.0,
+      "points_before_hits": 39.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Saka → McGinn"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Isak",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 542.0,
+      "rank": 5,
+      "cumulative_rank": 5
+     }
+    }
+   },
+   {
+    "gameweek": 13,
+    "models": {
+     "c3": {
+      "points": 53.0,
+      "points_before_hits": 53.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Calafiori → Araujo"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Tavernier",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 679.0,
+      "rank": 2,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 59.0,
+      "points_before_hits": 59.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Wilson → Haaland"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Gabriel",
+      "captain_points": 8.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 938.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 36.0,
+      "points_before_hits": 36.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Cherki → Wirtz"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Palmer",
+      "captain_points": 1.0,
+      "vice_used": false,
+      "n_autosubs": 2,
+      "cumulative": 820.0,
+      "rank": 4,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 42.0,
+      "points_before_hits": 42.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Calafiori → Araujo"
+      ],
+      "captain": "Kinsky",
+      "vice_captain": "Araujo",
+      "captain_points": 3.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 603.0,
+      "rank": 3,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 34.0,
+      "points_before_hits": 34.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Costinha → Araujo"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Isak",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 1,
+      "cumulative": 576.0,
+      "rank": 5,
+      "cumulative_rank": 5
+     }
+    }
+   },
+   {
+    "gameweek": 14,
+    "models": {
+     "c3": {
+      "points": 51.0,
+      "points_before_hits": 51.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Saka → Wirtz"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "Wirtz",
+      "captain_points": 6.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 730.0,
+      "rank": 3,
+      "cumulative_rank": 3
+     },
+     "a": {
+      "points": 77.0,
+      "points_before_hits": 81.0,
+      "hit_points": -4.0,
+      "n_transfers": 2,
+      "transfers": [
+       "Raya → Tzolakis",
+       "Gibbs-White → B.Fernandes"
+      ],
+      "captain": "Haaland",
+      "vice_captain": "B.Fernandes",
+      "captain_points": 6.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 1015.0,
+      "rank": 1,
+      "cumulative_rank": 1
+     },
+     "c1": {
+      "points": 68.0,
+      "points_before_hits": 68.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Hill → Gabriel"
+      ],
+      "captain": "B.Fernandes",
+      "vice_captain": "Gabriel",
+      "captain_points": 16.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 888.0,
+      "rank": 2,
+      "cumulative_rank": 2
+     },
+     "engine": {
+      "points": 35.0,
+      "points_before_hits": 35.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Saka → Wirtz"
+      ],
+      "captain": "Trafford",
+      "vice_captain": "De Cuyper",
+      "captain_points": 2.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 638.0,
+      "rank": 5,
+      "cumulative_rank": 4
+     },
+     "c3_e2": {
+      "points": 43.0,
+      "points_before_hits": 43.0,
+      "hit_points": 0.0,
+      "n_transfers": 1,
+      "transfers": [
+       "Szoboszlai → Wirtz"
+      ],
+      "captain": "Gabriel",
+      "vice_captain": "Isak",
+      "captain_points": 10.0,
+      "vice_used": false,
+      "n_autosubs": 0,
+      "cumulative": 619.0,
+      "rank": 4,
+      "cumulative_rank": 5
+     }
+    }
+   }
+  ],
+  "summary": [
+   {
+    "model": "c3",
+    "total": 730.0,
+    "mean_per_gameweek": 56.15,
+    "gameweeks_won": 1,
+    "hit_points": 0.0,
+    "final_rank": 3,
+    "delta_vs_champion": null
+   },
+   {
+    "model": "a",
+    "total": 1015.0,
+    "mean_per_gameweek": 72.5,
+    "gameweeks_won": 9,
+    "hit_points": -24.0,
+    "final_rank": 1,
+    "delta_vs_champion": {
+     "mean": 20.15,
+     "ci_low": 10.31,
+     "ci_high": 31.54,
+     "total": 262.0,
+     "significant": true,
+     "gameweeks_better": 11,
+     "gameweeks_worse": 2
+    }
+   },
+   {
+    "model": "c1",
+    "total": 888.0,
+    "mean_per_gameweek": 63.43,
+    "gameweeks_won": 4,
+    "hit_points": -8.0,
+    "final_rank": 2,
+    "delta_vs_champion": {
+     "mean": 8.69,
+     "ci_low": -3.92,
+     "ci_high": 23.0,
+     "total": 113.0,
+     "significant": false,
+     "gameweeks_better": 8,
+     "gameweeks_worse": 5
+    }
+   },
+   {
+    "model": "engine",
+    "total": 638.0,
+    "mean_per_gameweek": 49.08,
+    "gameweeks_won": 0,
+    "hit_points": 0.0,
+    "final_rank": 4,
+    "delta_vs_champion": {
+     "mean": -7.08,
+     "ci_low": -12.23,
+     "ci_high": -2.15,
+     "total": -92.0,
+     "significant": true,
+     "gameweeks_better": 2,
+     "gameweeks_worse": 9
+    }
+   },
+   {
+    "model": "c3_e2",
+    "total": 619.0,
+    "mean_per_gameweek": 47.62,
+    "gameweeks_won": 0,
+    "hit_points": 0.0,
+    "final_rank": 5,
+    "delta_vs_champion": {
+     "mean": -8.54,
+     "ci_low": -15.16,
+     "ci_high": -1.92,
+     "total": -111.0,
+     "significant": true,
+     "gameweeks_better": 2,
+     "gameweeks_worse": 8
+    }
+   }
+  ]
+ }
+]
