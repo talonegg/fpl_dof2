@@ -1,8 +1,8 @@
 {
   "gameweek": 15,
-  "run_id": "20261211T182531Z-35691724",
-  "recorded_at": "2026-12-11T18:25:31.124144Z",
-  "trigger": "change:prices,status,odds",
+  "run_id": "20261212T040920Z-2611803b",
+  "recorded_at": "2026-12-12T04:09:20.135222Z",
+  "trigger": "change:prices,status",
   "advised": {
     "gameweek": 15,
     "squad": [
@@ -333,8 +333,8 @@
         "id": "c3",
         "digest": "dd76f6b7f0c347f51071de57e039be3713cab42c7ea1985071e74f60512038b7"
       },
-      "as_of": "2026-12-11T18:25:31.124144Z",
-      "trigger": "change:prices,status,odds",
+      "as_of": "2026-12-12T04:09:20.135222Z",
+      "trigger": "change:prices,status",
       "advised": {
         "gameweek": 15,
         "squad": [
@@ -653,8 +653,8 @@
         "id": "a",
         "digest": "e92df0c93a4bd13a135e1d862dde1bfa8b084f4040373e55e045ba364a344d3c"
       },
-      "as_of": "2026-12-11T18:25:31.124144Z",
-      "trigger": "change:prices,status,odds",
+      "as_of": "2026-12-12T04:09:20.135222Z",
+      "trigger": "change:prices,status",
       "advised": {
         "gameweek": 15,
         "squad": [
@@ -973,8 +973,8 @@
         "id": "a_odds",
         "digest": "d5b167eee9fc401ad70ee23ff45f8fe3a3a2f864524f41f28b07f545ee21fb71"
       },
-      "as_of": "2026-12-11T18:25:31.124144Z",
-      "trigger": "change:prices,status,odds",
+      "as_of": "2026-12-12T04:09:20.135222Z",
+      "trigger": "change:prices,status",
       "advised": {
         "gameweek": 15,
         "squad": [
@@ -1016,14 +1016,14 @@
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-4-3",
-        "expected_points": 57.785
+        "expected_points": 57.796
       },
       "recommendation": {
         "rationale": "2 free transfer(s) gain 4.26 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 57.7855,
+        "net_expected_points": 57.7957,
         "gain_over_roll": 4.2571,
         "bank_after": 0.7,
         "moves": [
@@ -1064,14 +1064,14 @@
           {
             "transfers": 0,
             "hit_points": 0,
-            "net_expected_points": 53.53,
+            "net_expected_points": 53.54,
             "gain_over_roll": 0.0,
             "moves": []
           },
           {
             "transfers": 1,
             "hit_points": 0,
-            "net_expected_points": 55.56,
+            "net_expected_points": 55.57,
             "gain_over_roll": 2.03,
             "moves": [
               "Bassey (\u00a34.5m) -> Ajer (\u00a34.6m)"
@@ -1080,7 +1080,7 @@
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 57.79,
+            "net_expected_points": 57.8,
             "gain_over_roll": 4.26,
             "moves": [
               "Rogers (\u00a38.0m) -> Barnes (\u00a36.4m)",
@@ -1108,9 +1108,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 53.53,
+            "points_before_hits": 53.54,
             "hit_points": 0,
-            "net_points": 53.53,
+            "net_points": 53.54,
             "gain_over_roll": 0.0
           },
           "optimal_single": {
@@ -1140,9 +1140,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 55.56,
+            "points_before_hits": 55.57,
             "hit_points": 0,
-            "net_points": 55.56,
+            "net_points": 55.57,
             "gain_over_roll": 2.03
           },
           "optimal_overall": {
@@ -1180,9 +1180,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 57.79,
+            "points_before_hits": 57.8,
             "hit_points": 0,
-            "net_points": 57.79,
+            "net_points": 57.8,
             "gain_over_roll": 4.26
           },
           "all_options": [
@@ -1204,9 +1204,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 53.53,
+              "points_before_hits": 53.54,
               "hit_points": 0,
-              "net_points": 53.53,
+              "net_points": 53.54,
               "gain_over_roll": 0.0
             },
             {
@@ -1236,9 +1236,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 55.56,
+              "points_before_hits": 55.57,
               "hit_points": 0,
-              "net_points": 55.56,
+              "net_points": 55.57,
               "gain_over_roll": 2.03
             },
             {
@@ -1276,9 +1276,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 57.79,
+              "points_before_hits": 57.8,
               "hit_points": 0,
-              "net_points": 57.79,
+              "net_points": 57.8,
               "gain_over_roll": 4.26
             }
           ]
@@ -1293,8 +1293,8 @@
         "id": "c1",
         "digest": "085155ad15a599ef0996f6e989338907d002bceaf6f90f9fc33bff0e0aff46d0"
       },
-      "as_of": "2026-12-11T18:25:31.124144Z",
-      "trigger": "change:prices,status,odds",
+      "as_of": "2026-12-12T04:09:20.135222Z",
+      "trigger": "change:prices,status",
       "advised": {
         "gameweek": 15,
         "squad": [
@@ -1613,8 +1613,8 @@
         "id": "engine",
         "digest": "b6f3ba709e6a8b6f441e594296e20cb9b34054a59144710372849bd9324a7c85"
       },
-      "as_of": "2026-12-11T18:25:31.124144Z",
-      "trigger": "change:prices,status,odds",
+      "as_of": "2026-12-12T04:09:20.135222Z",
+      "trigger": "change:prices,status",
       "advised": {
         "gameweek": 15,
         "squad": [
@@ -1933,8 +1933,8 @@
         "id": "c3_e2",
         "digest": "60592986c7c896745bdbe6b30870770a3483b235e2c456a79d1b093474cff09d"
       },
-      "as_of": "2026-12-11T18:25:31.124144Z",
-      "trigger": "change:prices,status,odds",
+      "as_of": "2026-12-12T04:09:20.135222Z",
+      "trigger": "change:prices,status",
       "advised": {
         "gameweek": 15,
         "squad": [
