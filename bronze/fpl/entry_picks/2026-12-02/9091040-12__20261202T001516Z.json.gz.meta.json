@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "entry_picks",
+  "key": "9091040-12",
+  "url": "https://fantasy.premierleague.com/api/entry/9091040/event/12/picks/",
+  "http_status": 200,
+  "fetched_at": "2026-12-02T00:15:16.852995Z",
+  "sha256": "40b5c331688bca0655b559c82a8c7bc16fec7f1021aa80c80d90cd76cdf01548",
+  "bytes": 1989,
+  "content_encoding": "gzip",
+  "run_id": "20261202T001516Z-481fcdf1",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}
