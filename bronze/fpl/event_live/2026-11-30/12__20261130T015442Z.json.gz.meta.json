@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "event_live",
+  "key": "12",
+  "url": "https://fantasy.premierleague.com/api/event/12/live/",
+  "http_status": 200,
+  "fetched_at": "2026-11-30T01:54:42.673897Z",
+  "sha256": "69c4621a296ce9cc298ca8379f28992dfa3f16752d4dc9e94bbf8e5aa064b584",
+  "bytes": 514162,
+  "content_encoding": "gzip",
+  "run_id": "20261130T015442Z-275accce",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}

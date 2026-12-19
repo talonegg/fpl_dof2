@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "fixtures",
+  "key": "all",
+  "url": "https://fantasy.premierleague.com/api/fixtures/",
+  "http_status": 200,
+  "fetched_at": "2026-12-02T00:15:16.852995Z",
+  "sha256": "0c215befbbc5ffbde5600d4740dc7188068ac55deb0109f30aca176b01a7d33d",
+  "bytes": 394949,
+  "content_encoding": "gzip",
+  "run_id": "20261202T001516Z-481fcdf1",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}
