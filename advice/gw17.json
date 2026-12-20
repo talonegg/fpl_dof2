@@ -1,8 +1,8 @@
 {
   "gameweek": 17,
-  "run_id": "20261219T220436Z-ca60b4d7",
-  "recorded_at": "2026-12-19T22:04:36.469107Z",
-  "trigger": "change:status,results",
+  "run_id": "20261220T005505Z-3dd93466",
+  "recorded_at": "2026-12-20T00:55:05.548565Z",
+  "trigger": "change:prices",
   "advised": {
     "gameweek": 17,
     "squad": [
@@ -318,8 +318,8 @@
     "entry_id": 4529900,
     "as_of_gameweek": 16,
     "bank": 0.1,
-    "sell_value": 100.8,
-    "budget": 100.9,
+    "sell_value": 100.9,
+    "budget": 101.0,
     "free_transfers": 5,
     "chips_used": [
       "wildcard"
@@ -333,8 +333,8 @@
         "id": "c3",
         "digest": "dd76f6b7f0c347f51071de57e039be3713cab42c7ea1985071e74f60512038b7"
       },
-      "as_of": "2026-12-19T22:04:36.469107Z",
-      "trigger": "change:status,results",
+      "as_of": "2026-12-20T00:55:05.548565Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 17,
         "squad": [
@@ -653,8 +653,8 @@
         "id": "a",
         "digest": "e92df0c93a4bd13a135e1d862dde1bfa8b084f4040373e55e045ba364a344d3c"
       },
-      "as_of": "2026-12-19T22:04:36.469107Z",
-      "trigger": "change:status,results",
+      "as_of": "2026-12-20T00:55:05.548565Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 17,
         "squad": [
@@ -696,16 +696,16 @@
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-4-3",
-        "expected_points": 51.916
+        "expected_points": 51.914
       },
       "recommendation": {
-        "rationale": "2 free transfer(s) gain 2.41 expected points",
+        "rationale": "2 free transfer(s) gain 2.35 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 51.9159,
-        "gain_over_roll": 2.4072,
-        "bank_after": 0.1,
+        "net_expected_points": 51.9141,
+        "gain_over_roll": 2.3529,
+        "bank_after": -0.0,
         "moves": [
           {
             "out": {
@@ -728,13 +728,13 @@
               "player_id": 115,
               "web_name": "De Cuyper",
               "price": 5.2,
-              "xp_next": 2.523,
+              "xp_next": 2.578,
               "form_points_per_match": 3.667
             },
             "in": {
               "player_id": 362,
               "web_name": "Jacquet",
-              "price": 5.2,
+              "price": 5.3,
               "xp_next": 4.037,
               "form_points_per_match": 4.5
             }
@@ -744,7 +744,7 @@
           {
             "transfers": 0,
             "hit_points": 0,
-            "net_expected_points": 49.51,
+            "net_expected_points": 49.56,
             "gain_over_roll": 0.0,
             "moves": []
           },
@@ -752,19 +752,19 @@
             "transfers": 1,
             "hit_points": 0,
             "net_expected_points": 51.02,
-            "gain_over_roll": 1.51,
+            "gain_over_roll": 1.46,
             "moves": [
-              "De Cuyper (\u00a35.2m) -> Jacquet (\u00a35.2m)"
+              "De Cuyper (\u00a35.2m) -> Jacquet (\u00a35.3m)"
             ]
           },
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 51.92,
-            "gain_over_roll": 2.41,
+            "net_expected_points": 51.91,
+            "gain_over_roll": 2.35,
             "moves": [
               "Tavernier (\u00a36.5m) -> Neto (\u00a36.5m)",
-              "De Cuyper (\u00a35.2m) -> Jacquet (\u00a35.2m)"
+              "De Cuyper (\u00a35.2m) -> Jacquet (\u00a35.3m)"
             ]
           }
         ],
@@ -788,9 +788,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 49.51,
+            "points_before_hits": 49.56,
             "hit_points": 0,
-            "net_points": 49.51,
+            "net_points": 49.56,
             "gain_over_roll": 0.0
           },
           "optimal_single": {
@@ -802,7 +802,7 @@
                 "player_in_id": 362,
                 "player_in_name": "Jacquet",
                 "selling_price": 5.2,
-                "buying_price": 5.2
+                "buying_price": 5.3
               }
             ],
             "starting": [
@@ -823,7 +823,7 @@
             "points_before_hits": 51.02,
             "hit_points": 0,
             "net_points": 51.02,
-            "gain_over_roll": 1.51
+            "gain_over_roll": 1.46
           },
           "optimal_overall": {
             "transfers_count": 2,
@@ -842,7 +842,7 @@
                 "player_in_id": 362,
                 "player_in_name": "Jacquet",
                 "selling_price": 5.2,
-                "buying_price": 5.2
+                "buying_price": 5.3
               }
             ],
             "starting": [
@@ -860,10 +860,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 51.92,
+            "points_before_hits": 51.91,
             "hit_points": 0,
-            "net_points": 51.92,
-            "gain_over_roll": 2.41
+            "net_points": 51.91,
+            "gain_over_roll": 2.35
           },
           "all_options": [
             {
@@ -884,9 +884,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 49.51,
+              "points_before_hits": 49.56,
               "hit_points": 0,
-              "net_points": 49.51,
+              "net_points": 49.56,
               "gain_over_roll": 0.0
             },
             {
@@ -898,7 +898,7 @@
                   "player_in_id": 362,
                   "player_in_name": "Jacquet",
                   "selling_price": 5.2,
-                  "buying_price": 5.2
+                  "buying_price": 5.3
                 }
               ],
               "starting": [
@@ -919,7 +919,7 @@
               "points_before_hits": 51.02,
               "hit_points": 0,
               "net_points": 51.02,
-              "gain_over_roll": 1.51
+              "gain_over_roll": 1.46
             },
             {
               "transfers_count": 2,
@@ -938,7 +938,7 @@
                   "player_in_id": 362,
                   "player_in_name": "Jacquet",
                   "selling_price": 5.2,
-                  "buying_price": 5.2
+                  "buying_price": 5.3
                 }
               ],
               "starting": [
@@ -956,10 +956,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 51.92,
+              "points_before_hits": 51.91,
               "hit_points": 0,
-              "net_points": 51.92,
-              "gain_over_roll": 2.41
+              "net_points": 51.91,
+              "gain_over_roll": 2.35
             }
           ]
         },
@@ -973,8 +973,8 @@
         "id": "a_odds",
         "digest": "d5b167eee9fc401ad70ee23ff45f8fe3a3a2f864524f41f28b07f545ee21fb71"
       },
-      "as_of": "2026-12-19T22:04:36.469107Z",
-      "trigger": "change:status,results",
+      "as_of": "2026-12-20T00:55:05.548565Z",
+      "trigger": "change:prices",
       "no_advice": "no advice: MissingOddsError: no match odds knowable before the gameweek 17 deadline",
       "missing": [
         "team_match_expectation"
@@ -987,8 +987,8 @@
         "id": "c1",
         "digest": "085155ad15a599ef0996f6e989338907d002bceaf6f90f9fc33bff0e0aff46d0"
       },
-      "as_of": "2026-12-19T22:04:36.469107Z",
-      "trigger": "change:status,results",
+      "as_of": "2026-12-20T00:55:05.548565Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 17,
         "squad": [
@@ -1039,7 +1039,7 @@
         "hit_points": 0,
         "net_expected_points": 55.162,
         "gain_over_roll": 3.3835,
-        "bank_after": 0.1,
+        "bank_after": -0.0,
         "moves": [
           {
             "out": {
@@ -1068,7 +1068,7 @@
             "in": {
               "player_id": 566,
               "web_name": "Silva",
-              "price": 5.2,
+              "price": 5.3,
               "xp_next": 4.387,
               "form_points_per_match": 4.5
             }
@@ -1098,7 +1098,7 @@
             "gain_over_roll": 3.38,
             "moves": [
               "Smith (\u00a34.5m) -> Kayode (\u00a34.5m)",
-              "De Cuyper (\u00a35.2m) -> Silva (\u00a35.2m)"
+              "De Cuyper (\u00a35.2m) -> Silva (\u00a35.3m)"
             ]
           }
         ],
@@ -1176,7 +1176,7 @@
                 "player_in_id": 566,
                 "player_in_name": "Silva",
                 "selling_price": 5.2,
-                "buying_price": 5.2
+                "buying_price": 5.3
               }
             ],
             "starting": [
@@ -1272,7 +1272,7 @@
                   "player_in_id": 566,
                   "player_in_name": "Silva",
                   "selling_price": 5.2,
-                  "buying_price": 5.2
+                  "buying_price": 5.3
                 }
               ],
               "starting": [
@@ -1307,8 +1307,8 @@
         "id": "engine",
         "digest": "b6f3ba709e6a8b6f441e594296e20cb9b34054a59144710372849bd9324a7c85"
       },
-      "as_of": "2026-12-19T22:04:36.469107Z",
-      "trigger": "change:status,results",
+      "as_of": "2026-12-20T00:55:05.548565Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 17,
         "squad": [
@@ -1627,8 +1627,8 @@
         "id": "c3_e2",
         "digest": "60592986c7c896745bdbe6b30870770a3483b235e2c456a79d1b093474cff09d"
       },
-      "as_of": "2026-12-19T22:04:36.469107Z",
-      "trigger": "change:status,results",
+      "as_of": "2026-12-20T00:55:05.548565Z",
+      "trigger": "change:prices",
       "advised": {
         "gameweek": 17,
         "squad": [
