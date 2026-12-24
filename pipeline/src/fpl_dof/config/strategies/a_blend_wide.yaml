@@ -1,0 +1,16 @@
+# Experiment e4 (experiments/e4_a_blend_wide.yaml, DL-105): the A blend on fuller inputs, graded beside
+# a_blend by the standing backtest and live in shadow; never the live advice.
+id: a_blend_wide
+label: A blend, fuller inputs
+description: The A blend, also reading form across seasons, price movement, role and opponent history. In shadow.
+role: experiment
+published: true # in shadow (DL-105)
+forecaster:
+  type: recipe
+  model: a_blend_crowd # shadow/a_blend.py, with shadow/a_wide.py's inputs
+  config: {a_blend: {wide: {enabled: true}}}
+  training_window: all_seasons # as a_blend
+policy:
+  captain_rule: price_position # as a_blend, so the two differ only in what they read
+  plan: false # one gameweek at a time, as every shadow model (DL-98)
+requires: [player_gameweek, fixture, price_history] # nothing captured this gameweek: no advice

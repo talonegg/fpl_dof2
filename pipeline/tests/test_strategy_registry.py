@@ -63,10 +63,10 @@ def test_shipped_registry_has_exactly_one_champion_and_unique_ids() -> None:
 
 def test_shipped_registry_names_the_dl87_strategies() -> None:
     assert champion().id == "c3"
-    shadow = {"c3_e2", "a_blend"}
+    shadow = {"c3_e2", "a_blend", "a_blend_wide"}
     assert {s.id for s in published_strategies()} == {"c3", "c1", "engine", "a", "a_odds"} | shadow
-    # Beside them, the MOD-09 experiments, retired once graded (DL-91); E2 (DL-98) and the A blend
-    # (DL-104) in shadow.
+    # Beside them, the MOD-09 experiments, retired once graded (DL-91); E2 (DL-98) and the A blends
+    # (DL-104, DL-105) in shadow.
     assert {s.id for s in strategies()} - {"c3_f1", "c3_f3", "c3_e1"} - shadow == {
         "c3",
         "c1",

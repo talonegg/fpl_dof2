@@ -1,0 +1,32 @@
+# A declared experiment (MOD-09, 05 section 5.3). The loader is fpl_dof.factory.experiments.load_declared.
+# DL-105. Written 2026-12-24, before the standing backtest graded the variant; what was already
+# known by then is under `results`, labelled as exploration.
+id: e4_a_blend_wide
+hypothesis: >
+  The A blend ranks players better when it also reads form across seasons, price movement, role and
+  minutes patterns, what the opponent concedes to the position, and a model of club goals. Each
+  added little alone; together they give the average more to agree on.
+falsifier: >
+  Over their first six shared shadow gameweeks a_blend_wide's advice does not outscore a_blend's on
+  the owner's squad, or on the standing backtest's own predictions its paired mean delta per
+  gameweek in Spearman or top-N precision is worse with a 95% bootstrap interval that excludes zero.
+baseline: a_blend
+variant: a_blend_wide
+metrics: [spearman, mae, top_n_precision]
+decision_rule: >
+  Which blend to carry forward, then E8 section 5 against a, as for e3_a_blend. A tie goes to
+  a_blend, which reads almost fifty fewer inputs. Promotion waits for an owner decision in a DL entry.
+length: walk-forward over backtest.training_seasons, then at least six live shadow gameweeks
+graded_by: both
+decision: open
+results: >
+  EXPLORATION, before the standing backtest graded it; no CI record yet. Local walk-forward of this
+  module, 2024/25 and 2025/26, GW5 to GW38, refitted every four gameweeks, 68 gameweeks, mean per
+  gameweek with 95% bootstrap interval. The rankings are close to a_blend's - Spearman +0.002
+  [-0.001, +0.005], points per player of its top 20 -0.06 [-0.17, +0.06], MAE over everyone -0.004
+  [-0.006, -0.002]. A squad picked afresh each gameweek under the budget scored 65.54 against 62.97,
+  +2.6 [+0.2, +4.9]; against an A refitted the same way +7.3 [+4.0, +10.5]. The research version,
+  whose career form also saw half of 2022/23, scored 64.43.
+  2026/27 GW6 to GW16, 11 gameweeks already looked at twice, for the record only - squad points
+  against a_blend +5.6 [+0.6, +10.9], against A +4.0 [-3.1, +11.1]; Spearman against a_blend -0.004
+  [-0.012, +0.006]. A squad gain without a ranking gain is why live gameweeks must settle it.

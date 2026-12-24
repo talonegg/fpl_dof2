@@ -291,12 +291,14 @@ def test_declared_experiments_load_against_the_shipped_registry() -> None:
         "e1_bonus_spread",
         "e2_rating_prior",
         "e3_a_blend",
+        "e4_a_blend_wide",
         "f1_card_rates",
         "f3_training_window",
     }
-    # The champion is the baseline, save for the blend, which must beat the model it is built on.
+    # The champion is the baseline, save for the blends, each against the model it builds on.
     baselines = {e.id: e.baseline for e in declared if e.kind == "forecast"}
     assert baselines.pop("e3_a_blend") == "a"
+    assert baselines.pop("e4_a_blend_wide") == "a_blend"
     assert set(baselines.values()) == {"c3"}
     # A decision experiment names replay arms, not strategies (EXP-02).
     assert {e.id for e in declared if e.kind == "decision"} == {"d21_chip_timing"}

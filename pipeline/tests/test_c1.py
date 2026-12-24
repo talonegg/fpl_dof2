@@ -24,7 +24,7 @@ from fpl_dof.forecast.features import LeakageError
 from fpl_dof.forecast.xp_v1 import ComponentPredictor
 from fpl_dof.optimise.frame import ForecastFrameError
 from fpl_dof.rules.models import GameRules
-from fpl_dof.shadow import a, a_blend, a_odds, c1
+from fpl_dof.shadow import a, a_blend, a_odds, a_wide, c1
 from test_decide import _forecast_config, _snapshot
 
 PRIOR = "2025/26"
@@ -164,6 +164,7 @@ def test_features_never_cross_a_season_boundary(game_rules: GameRules) -> None:
 _TUNED_CALLS = {
     "HistGradientBoostingClassifier",
     "HistGradientBoostingRegressor",
+    "PoissonRegressor",
     "QuantileTransformer",
     "RidgeCV",
     "ewm",
@@ -172,7 +173,7 @@ _TUNED_CALLS = {
 
 
 @pytest.mark.parametrize(
-    "module", [c1, a, a_odds, a_blend], ids=lambda m: m.__name__.rsplit(".", 1)[-1]
+    "module", [c1, a, a_odds, a_blend, a_wide], ids=lambda m: m.__name__.rsplit(".", 1)[-1]
 )
 def test_no_hyperparameter_window_or_half_life_is_a_literal_in_a_challenger(
     module: ModuleType,
@@ -189,7 +190,8 @@ def test_no_hyperparameter_window_or_half_life_is_a_literal_in_a_challenger(
         and node.value is not None
         and getattr(node.target, "id", None) == "kw"
     ]
-    assert len(keywords) == (0 if module is a_odds else 1)  # A_odds fits only through A
+    # A_odds fits only through A, and the wide inputs only a regression.
+    assert len(keywords) == (0 if module in (a_odds, a_wide) else 1)
     for kw in keywords:
         assert isinstance(kw, ast.Dict), ast.unparse(kw)
         assert all(isinstance(v, ast.Attribute) for v in kw.values), ast.unparse(kw)

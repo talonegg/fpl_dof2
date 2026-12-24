@@ -279,9 +279,11 @@ def test_no_capture_records_no_advice_and_every_other_strategy_runs(
     )
     monkeypatch.setattr("test_decide._orchestration", lambda rules: bare)
     advice = _advise_all(game_rules, tmp_path)
-    week, _ = advice["a_blend"]
-    assert week["skipped"] and Table.PRICE_HISTORY.value in week["skipped_reason"]
-    others = [s.id for s in published_strategies() if s.id != "a_blend"]
+    readers = {s.id for s in published_strategies() if Table.PRICE_HISTORY in s.requires}
+    assert readers == {"a_blend", "a_blend_wide"}
+    for strategy in readers:
+        assert Table.PRICE_HISTORY.value in advice[strategy][0]["skipped_reason"]
+    others = {s.id for s in published_strategies()} - readers
     assert others and all(not advice[s][0]["skipped"] for s in others)
 
 

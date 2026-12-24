@@ -1293,6 +1293,19 @@ class AConfig(BoostedFeatureConfig):
         gt=0,
         description="Highest goals expected against a side in one fixture: bounds a thin rate.",
     )
+    fit_workers: int = Field(
+        default=4,
+        gt=0,
+        description="Processes a live run fits its models in, one thread each: a runner's cores.",
+    )
+    parallel_fit_minimum_rows: int = Field(
+        default=20_000,
+        ge=0,
+        description=(
+            "Training rows below which the models are fitted one after another: starting the "
+            "workers takes about two seconds, more than a small fit does."
+        ),
+    )
     poisson_support: int = Field(
         default=15,
         gt=0,
@@ -1310,6 +1323,72 @@ class AConfig(BoostedFeatureConfig):
                 f"{self.rolling_windows}"
             )
         return self
+
+
+class AWideConfig(_Section):
+    """The A blend's fuller inputs (``shadow/a_wide.py``, DL-105, DP-06), off in ``a_blend`` and on
+    in ``a_blend_wide``. The values are those walked forward for DL-104; none was searched."""
+
+    enabled: bool = Field(
+        default=False, description="Read the fuller inputs. A strategy's entry turns it on."
+    )
+    career_halflives: tuple[float, ...] = Field(
+        default=(8.0, 25.0),
+        min_length=1,
+        description="Gameweeks after which career form counts half: this spell, and the long run.",
+    )
+    career_prior_minutes: float = Field(
+        default=8.0,
+        gt=0,
+        description=(
+            "Minutes a gameweek added to a player's average before career form is read per minute, "
+            "so one good cameo is not a rate."
+        ),
+    )
+    price_lag: int = Field(
+        default=4, gt=0, description="Gameweeks a recent price change is measured over."
+    )
+    club_value_players: int = Field(
+        default=11,
+        gt=0,
+        description="Dearest players whose mean price stands for a club's strength: an eleven.",
+    )
+    role_halflife: float = Field(
+        default=4.0,
+        gt=0,
+        description="Half-life in gameweeks of the attacking and defensive pattern features.",
+    )
+    pattern_window: int = Field(
+        default=5,
+        gt=0,
+        description="Gameweeks the shares played in full and missed are taken over.",
+    )
+    suspension_yellows: int = Field(
+        default=5,
+        gt=0,
+        description="Yellow cards that bring a one-match ban: the FA's rule, not a model choice.",
+    )
+    suspension_last_gameweek: int = Field(
+        default=20,
+        gt=0,
+        description="Last gameweek that ban is served in: the FA counts a club's first 19 matches.",
+    )
+    opponent_halflife: float = Field(
+        default=6.0,
+        gt=0,
+        description="Half-life in gameweeks of the points an opponent has allowed a position.",
+    )
+    club_rate_minimum: float = Field(
+        default=0.4, gt=0, description="Lowest rolling club xG read before taking the log."
+    )
+    club_form_gameweeks: int = Field(
+        default=6,
+        ge=0,
+        description="Gameweeks into a season before a club's own rates outweigh squad values.",
+    )
+    club_penalty: float = Field(
+        default=1e-3, ge=0, description="Ridge penalty of the club goals model: almost none."
+    )
 
 
 class ABlendConfig(AConfig):
@@ -1381,6 +1460,7 @@ class ABlendConfig(AConfig):
         gt=1,
         description="Quantiles used to spread each of the linear member's features to a normal.",
     )
+    wide: AWideConfig = AWideConfig()
 
 
 class AOddsConfig(_Section):

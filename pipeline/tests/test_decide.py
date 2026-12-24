@@ -214,6 +214,9 @@ def _history(players: pd.DataFrame, fixtures: pd.DataFrame, season: str) -> pd.D
                         "selected_by": 10_000 * (1 + as_int(p.player_id) % 9),
                         "transfers_in": 500 * ((as_int(p.player_id) + as_int(fx.gameweek)) % 6),
                         "transfers_out": 300 * ((as_int(p.player_id) * as_int(fx.gameweek)) % 5),
+                        "threat": 4.0 * ((as_int(p.player_id) + as_int(fx.gameweek)) % 8),
+                        "creativity": 3.0 * ((as_int(p.player_id) * 3) % 7),
+                        "influence": 5.0 * ((as_int(p.player_id) + 2) % 6),
                     }
                 )
     return pd.DataFrame(rows)

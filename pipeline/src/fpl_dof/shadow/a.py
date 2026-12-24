@@ -43,6 +43,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 from typing import Any
 
 import numpy as np
@@ -57,6 +58,7 @@ from fpl_dof.forecast.fit import ColdStartError
 from fpl_dof.forecast.inputs import ForecastInputs
 from fpl_dof.rules.models import GameRules, Position, PositionMap
 from fpl_dof.shadow import c1
+from fpl_dof.shadow.fitting import fit_all
 
 MODEL_NAME = "a_component_xp"
 
@@ -296,9 +298,11 @@ def component_table(
     features: Mapping[str, Sequence[str]],
     config: AConfig,
     rules: GameRules,
+    club_rows: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
-    """Each of ``rows``' component rates given he plays, from :func:`fit_components`' models by
-    position on that position's ``features``, and the club layer."""
+    """Each of ``rows``' component rates given he plays, from :func:`component_fits`' models by
+    position on that position's ``features``, and the club layer, read from ``club_rows`` when a
+    caller has better club rates than the features'."""
     table = pd.DataFrame(
         0.0,
         index=rows.index,
@@ -325,39 +329,40 @@ def component_table(
             table.loc[mask, "saves_var"] = second - first**2
         if models.get(AWARD) is not None:
             table.loc[mask, AWARD] = models[AWARD].predict_proba(x)[:, 1]
-    return table.join(club_layer(rows, config, rules))
+    return table.join(club_layer(rows if club_rows is None else club_rows, config, rules))
 
 
-def fit_components(
+def component_fits(
     rows: pd.DataFrame,
     position: Position,
     features: Sequence[str],
     kw: dict[str, Any],
     config: AConfig,
     rules: GameRules,
-) -> dict[str, Any]:
-    """The component models of one ``position``, fitted on its training ``rows`` with the HistGBM
-    keywords ``kw``; empty when none of them played."""
+) -> dict[str, partial[Any]]:
+    """The fits, not yet run, of one ``position``'s component models on its training ``rows`` with
+    the HistGBM keywords ``kw``; empty when none of them played."""
     played = rows[rows.minutes > 0]
     if played.empty:
         return {}
     names = list(features)
     x = played[names]
-    models: dict[str, Any] = {
-        "play": _classifier(kw, rows[names], rows.minutes > 0),
-        "long": _classifier(kw, x, played.minutes >= rules.scoring.long_play_minutes),
-        "bonus": _rate(kw, x, played.bonus),
+    long = played.minutes >= rules.scoring.long_play_minutes
+    fits: dict[str, partial[Any]] = {
+        "play": partial(_classifier, kw, rows[names], rows.minutes > 0),
+        "long": partial(_classifier, kw, x, long),
+        "bonus": partial(_rate, kw, x, played.bonus),
     }
     if position is Position.GKP:
-        models["saves"] = _rate(kw, x, played.saves)
+        fits["saves"] = partial(_rate, kw, x, played.saves)
     else:
-        models["goals"] = _rate(kw, x, played.goals)
-        models["assists"] = _rate(kw, x, played.assists)
+        fits["goals"] = partial(_rate, kw, x, played.goals)
+        fits["assists"] = partial(_rate, kw, x, played.assists)
     recorded = played[played[AWARD].notna()]
     awards = rules.scoring.defensive_contribution[position]
     if awards > 0 and len(recorded) > config.defensive_contribution_minimum_rows:
-        models[AWARD] = _classifier(kw, recorded[names], recorded[AWARD])
-    return models
+        fits[AWARD] = partial(_classifier, kw, recorded[names], recorded[AWARD])
+    return fits
 
 
 def fit_as_of(
@@ -378,19 +383,23 @@ def fit_as_of(
         "early_stopping": config.early_stopping,
         "random_state": config.seed,
     }
-    models = {
-        position.value: fit_components(
-            train[train.position == position.value], position, features, kw, config, rules
-        )
+    fits = {
+        (position.value, name): fit
         for position in Position
+        for name, fit in component_fits(
+            train[train.position == position.value], position, features, kw, config, rules
+        ).items()
     }
+    models: dict[str, dict[str, Any]] = {}
+    for (position, name), model in fit_all(fits, rows=len(train), config=config).items():
+        models.setdefault(position, {})[name] = model
     return FittedA(
         config=config,
         rules=rules,
         as_of=moment,
         past=past,
         train=train,
-        models={position: m for position, m in models.items() if m},
+        models=models,
         b0=baselines.fit_b0(train, TARGET),
     )
 
@@ -431,9 +440,9 @@ __all__ = [
     "FittedA",
     "build_features",
     "club_layer",
+    "component_fits",
     "component_table",
     "fit_as_of",
-    "fit_components",
     "floor_moments",
     "forecast",
     "input_features",

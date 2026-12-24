@@ -24,6 +24,8 @@ dependencies = [
     # it is scikit-learn and not LightGBM (Invariant 3, NFR-01). Not optional: a benchmark that is
     # only present when an extra was installed is a benchmark that silently stops being reported.
     "scikit-learn>=1.6",
+    # scikit-learn's own dependency, named because shadow/fitting.py fits models in its workers.
+    "joblib>=1.4",
 ]
 
 [project.optional-dependencies]
@@ -77,7 +79,7 @@ warn_unreachable = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["pulp.*", "pandera.*", "pyarrow.*", "sklearn.*"]
+module = ["pulp.*", "pandera.*", "pyarrow.*", "sklearn.*", "joblib.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

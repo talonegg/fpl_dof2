@@ -20,6 +20,10 @@ being decided they come from the latest ``price_history`` capture since the prev
 no later than the run (:func:`crowd_now`); with none there is no advice, never a forecast without
 them (DP-15).
 
+**Wide.** With ``forecast.a_blend.wide`` on, the strategy ``a_blend_wide`` also reads the fuller
+inputs of :mod:`fpl_dof.shadow.a_wide`, and its component member takes each club's goals from the
+model there (DL-105). Nothing else differs.
+
 **Variance (Invariant 6).** A's component variance plus the variance of the three members' means:
 the spread of a mixture that trusts each member equally, so never less than A's.
 """
@@ -29,6 +33,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Sequence
 from dataclasses import dataclass
+from functools import partial
 from typing import Any
 
 import numpy as np
@@ -48,7 +53,8 @@ from fpl_dof.forecast.features import (
 from fpl_dof.forecast.fit import ColdStartError
 from fpl_dof.forecast.inputs import ForecastInputs, MissingInputError
 from fpl_dof.rules.models import GameRules, Position
-from fpl_dof.shadow import a, c1
+from fpl_dof.shadow import a, a_wide, c1
+from fpl_dof.shadow.fitting import fit_all
 from fpl_dof.silver.tables import Table
 
 MODEL_NAME = "a_blend_crowd"
@@ -56,6 +62,17 @@ MODEL_NAME = "a_blend_crowd"
 #: The share of managers who own him: given for the gameweek being decided, else worked out from
 #: ``selected_by``.
 OWNERSHIP = "ownership"
+#: The features made from them (:func:`crowd_features`).
+CROWD_FEATURES = (
+    "own_last",
+    "sold_last",
+    "net_last",
+    "own_now",
+    "own_change",
+    "net_now",
+    "sold_now",
+    "bought_now",
+)
 
 
 def specs(config: ABlendConfig) -> tuple[FeatureSpec, ...]:
@@ -73,6 +90,7 @@ def specs(config: ABlendConfig) -> tuple[FeatureSpec, ...]:
         FeatureSpec("net_now", at, "Net transfers per owner last gameweek", net),
         FeatureSpec("sold_now", at, "Sales per owner last gameweek", sold),
         FeatureSpec("bought_now", at, "Log of purchases per manager", bought),
+        *(a_wide.specs(config.wide) if config.wide.enabled else ()),
     )
 
 
@@ -121,8 +139,7 @@ def crowd_features(
     d[["own_last", "sold_last", "net_last"]] = previous.to_numpy()
     d["own_change"] = d["own_now"] - d["own_last"]
     d["key"] = d["season"] + "|" + d["player_code"].astype(str)
-    names = [s.name for s in specs(config)[len(a.specs(config)) :]]
-    return d[["key", "gameweek", *names]]
+    return d[["key", "gameweek", *CROWD_FEATURES]]
 
 
 def build_features(
@@ -133,10 +150,13 @@ def build_features(
     config: ABlendConfig,
     rules: GameRules,
 ) -> pd.DataFrame:
-    """A's feature rows with the crowd's features beside them."""
+    """A's feature rows with the crowd's features beside them, and the wide ones when enabled."""
     g = a.build_features(past, upcoming, as_of=as_of, config=config, rules=rules)
     crowd = crowd_features(past, upcoming, config=config, squad_size=rules.squad.size)
-    return g.merge(crowd, on=["key", "gameweek"], how="left")
+    g = g.merge(crowd, on=["key", "gameweek"], how="left")
+    if not config.wide.enabled:
+        return g
+    return a_wide.add_features(g, past, upcoming, as_of=as_of, config=config.wide, rules=rules)
 
 
 @dataclass(frozen=True, slots=True)
@@ -149,7 +169,17 @@ class Members:
     linear: Any
 
 
-def _linear(config: ABlendConfig, rows: int) -> Any:
+#: The two members that are one model each, beside the component model's own.
+DIRECT, LINEAR = "direct", "linear"
+
+
+def _direct(kw: dict[str, Any], x: pd.DataFrame, points: pd.Series) -> Any:
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    return HistGradientBoostingRegressor(**kw).fit(x, points)
+
+
+def _linear(config: ABlendConfig, x: pd.DataFrame, points: pd.Series) -> Any:
     from sklearn.impute import SimpleImputer
     from sklearn.linear_model import RidgeCV
     from sklearn.pipeline import make_pipeline
@@ -158,12 +188,12 @@ def _linear(config: ABlendConfig, rows: int) -> Any:
     return make_pipeline(
         SimpleImputer(strategy="median"),
         QuantileTransformer(
-            n_quantiles=min(config.linear_quantiles, rows),
+            n_quantiles=min(config.linear_quantiles, len(x)),
             output_distribution="normal",
             random_state=config.seed,
         ),
         RidgeCV(alphas=config.linear_penalties),
-    )
+    ).fit(x, points)
 
 
 @dataclass(frozen=True, slots=True)
@@ -178,6 +208,7 @@ class FittedABlend:
     past: pd.DataFrame
     members: dict[str, Members]
     b0: FittedBaseline
+    club_goals: a_wide.ClubGoals | None = None
     crowd: pd.DataFrame | None = None
 
     def rebased(self, past: pd.DataFrame, as_of: pd.Timestamp) -> FittedABlend:
@@ -204,6 +235,7 @@ class FittedABlend:
             {position: m.features for position, m in self.members.items()},
             self.config,
             self.rules,
+            club_rows=None if self.club_goals is None else self.club_goals.replace_rates(rows),
         )
         component, variance = a.points_given_play(table, rows["position"], self.rules)
         means = pd.DataFrame({"components": component, "direct": 0.0, "linear": 0.0})
@@ -241,12 +273,11 @@ def fit_as_of(
     crowd: pd.DataFrame | None = None,
 ) -> FittedABlend:
     """Fit the members on ``past``, every row of which must have kicked off before ``as_of``."""
-    from sklearn.ensemble import HistGradientBoostingRegressor
-
-    unrecorded = [c for c in CROWD_COLUMNS if c not in past or past[c].isna().all()]
+    read = (*CROWD_COLUMNS, *(a_wide.INDICES if config.wide.enabled else ()))
+    unrecorded = [c for c in read if c not in past or past[c].isna().all()]
     if unrecorded:
         raise MissingInputError(
-            f"the history records no {', '.join(unrecorded)}; rebuild silver (DL-104)",
+            f"the history records no {', '.join(unrecorded)}; rebuild silver (DL-104, DL-105)",
             (Table.PLAYER_GAMEWEEK.value,),
         )
     moment = c1.utc_deadline(as_of)
@@ -265,14 +296,15 @@ def fit_as_of(
         "early_stopping": config.early_stopping,
         "random_state": config.seed,
     }
-    members: dict[str, Members] = {}
+    fits: dict[tuple[str, str], partial[Any]] = {}
+    read_by: dict[str, tuple[str, ...]] = {}
     for position in Position:
         rows = train[train.position == position.value]
         played = rows[rows.minutes > 0]
         if played.empty:
             continue
         features = _informative(played, input_features(config))
-        components = a.fit_components(rows, position, features, kw, config, rules)
+        components = a.component_fits(rows, position, features, kw, config, rules)
         # The award is learnt apart, where it is recorded; taken out only where it is added back.
         points = played[TARGET].astype(float)
         if a.AWARD in components:
@@ -280,12 +312,24 @@ def fit_as_of(
             points = points - award * played[a.AWARD].fillna(0.0)
         points = points / played.nfix.clip(lower=1)
         x = played[list(features)]
-        members[position.value] = Members(
+        fits |= {(position.value, name): fit for name, fit in components.items()}
+        fits[position.value, DIRECT] = partial(_direct, kw, x, points)
+        fits[position.value, LINEAR] = partial(_linear, config, x, points)
+        read_by[position.value] = features
+    fitted = fit_all(fits, rows=len(train), config=config)
+    members = {
+        position: Members(
             features=features,
-            components=components,
-            direct=HistGradientBoostingRegressor(**kw).fit(x, points),
-            linear=_linear(config, len(x)).fit(x, points),
+            components={
+                name: model
+                for (where, name), model in fitted.items()
+                if where == position and name not in (DIRECT, LINEAR)
+            },
+            direct=fitted[position, DIRECT],
+            linear=fitted[position, LINEAR],
         )
+        for position, features in read_by.items()
+    }
     return FittedABlend(
         config=config,
         rules=rules,
@@ -293,6 +337,7 @@ def fit_as_of(
         past=past,
         members=members,
         b0=baselines.fit_b0(train, TARGET),
+        club_goals=a_wide.ClubGoals.fit(train, config) if config.wide.enabled else None,
         crowd=crowd,
     )
 

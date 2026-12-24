@@ -183,7 +183,8 @@ Identity is FPL's stable player `code`; season-local ids never cross a season (D
 `player_gameweek` is one row per player **per fixture**, so doubles and postponements are not special
 cases, and carries `kickoff_time` as its knowability boundary; its ownership and transfers
 (`selected_by`, `transfers_in`, `transfers_out`) are FPL's counts at the gameweek's deadline, so
-they are knowable at it (DL-104). `player_advanced` and `player_metric`
+they are knowable at it (DL-104); `threat`, `creativity` and `influence` are FPL's indices of the
+match, read only for earlier gameweeks (DL-105). `player_advanced` and `player_metric`
 carry `as_of_gameweek` and `observed_at`, and the crosswalk records each source's `ingress`
 (DL-83). `price_history`, `player_gameweek`, `player_advanced` and `player_metric` accumulate across
 runs rather than being rebuilt (`APPENDED` in `stages/transform.py`, 03 §7.1). `player_live` and
@@ -892,8 +893,9 @@ single home of its id, label, description and role (MOD-03):
 | `requires` | The silver tables the strategy reads |
 
 Registered ([DL-87](../decisions/DL-87.md)): `c3`, the champion; `engine`, `c1`, `a` and `a_odds`,
-published challengers; `c3_e2` ([DL-98](../decisions/DL-98.md)) and `a_blend`
-([DL-104](../decisions/DL-104.md)), experiments in shadow. A strategy's digest is the sha256
+published challengers; `c3_e2` ([DL-98](../decisions/DL-98.md)), `a_blend`
+([DL-104](../decisions/DL-104.md)) and `a_blend_wide` ([DL-105](../decisions/DL-105.md)),
+experiments in shadow. A strategy's digest is the sha256
 of (entry, code, effective config): its entry and the run config sections it reads (`forecast`,
 `transfers`, `optimiser`, `decision`) as canonical JSON, and the source of the packages that
 decide its advice (`forecast`, `shadow`, `factory`, `optimise`, `decision`, `squad`, `config`)
@@ -944,6 +946,13 @@ These are the mechanisms, none promoting automatically:
   the replay read the crowd FPL counted at each deadline (`player_gameweek`), a live run the latest
   `price_history` capture since the last deadline; without one it records "no advice". Tunables
   are `forecast.a_blend`; the experiment is `e3_a_blend`.
+- **The A blend on fuller inputs, `a_blend_wide`** (`shadow/a_wide.py`,
+  [DL-105](../decisions/DL-105.md)): the same model with `forecast.a_blend.wide` on, which adds
+  form carried across seasons, price movement and rank, role and minutes patterns, what the
+  opponent concedes to the position, and a Poisson model of club goals in place of A's two rates.
+  Judged against `a_blend` on the same gameweeks (`e4_a_blend_wide`). On a live run A and both
+  blends fit their models side by side in worker processes (`shadow/fitting.py`), to stay inside
+  the pipeline's budget.
 - **The monolith**, backtest only (DL-53).
 - **The retired prospective harness**: five models frozen before each deadline until the switch
   gameweek (DL-87). Its record still publishes in `models.json` under the registry ids for the
