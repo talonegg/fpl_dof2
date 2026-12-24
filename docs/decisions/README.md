@@ -151,4 +151,5 @@ by hand.
 | [DL-101](DL-101.md) | 2026-10-26 | Accepted | The Python tests' CI budget is 150 seconds per shard |
 | [DL-102](DL-102.md) | 2026-10-26 | Accepted | R1.4.4 fixes the live gameweek's labels and history, and speeds up CI's tests |
 | [DL-103](DL-103.md) | 2026-10-26 | Accepted | CI's Python tests run as three shards balanced on measured time, the coverage gate beside them |
+| [DL-104](DL-104.md) | 2026-12-24 | Accepted | A blend of three forecasters on A's inputs plus ownership and transfers runs in shadow |
 <!-- index:end -->

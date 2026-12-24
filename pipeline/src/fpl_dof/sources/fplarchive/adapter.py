@@ -446,6 +446,8 @@ class ArchiveAdapter(SourceAdapter):
                     **{name: _optional(record.get(name)) for name in _MEASURED_LATER},
                     "price": (_as_float(record.get("value")) or 0.0) / 10.0,
                     "selected_by": _as_int(record.get("selected")),
+                    "transfers_in": _as_int(record.get("transfers_in")),
+                    "transfers_out": _as_int(record.get("transfers_out")),
                     "total_points": _as_int(record.get("total_points")) or 0,
                 }
             )

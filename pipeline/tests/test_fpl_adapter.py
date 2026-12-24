@@ -328,6 +328,8 @@ def test_a_summary_fetched_mid_gameweek_keeps_only_the_finished_gameweeks(
             "total_points": 2 if gameweek == 1 else 0,
             "value": element["now_cost"],
             "selected": 1000,
+            "transfers_in": 70 * gameweek,
+            "transfers_out": 30 * gameweek,
             **dict.fromkeys(counts, 0),
         }
 
@@ -336,6 +338,8 @@ def test_a_summary_fetched_mid_gameweek_keeps_only_the_finished_gameweeks(
     )
     frame = adapter._player_gameweek(bootstrap, IngestRequest(run_id="run-1", player_limit=1), [])
     assert frame["gameweek"].tolist() == [1], "the gameweek in play is not a result"
+    kept = frame[["selected_by", "transfers_in", "transfers_out"]].iloc[0].tolist()
+    assert kept == [1000, 70, 30]  # what managers did at its deadline (DL-104)
 
 
 def test_player_limit_is_honoured_and_warned_about(
