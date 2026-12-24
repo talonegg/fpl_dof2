@@ -153,4 +153,5 @@ by hand.
 | [DL-103](DL-103.md) | 2026-10-26 | Accepted | CI's Python tests run as three shards balanced on measured time, the coverage gate beside them |
 | [DL-104](DL-104.md) | 2026-12-24 | Accepted | A blend of three forecasters on A's inputs plus ownership and transfers runs in shadow |
 | [DL-105](DL-105.md) | 2026-12-24 | Accepted | The A blend on fuller inputs runs in shadow beside the lean one |
+| [DL-106](DL-106.md) | 2026-12-24 | Accepted | R1.4.5 puts the two blends in shadow on `main` |
 <!-- index:end -->
