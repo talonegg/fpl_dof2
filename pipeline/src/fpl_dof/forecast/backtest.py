@@ -36,6 +36,7 @@ import pandas as pd
 from fpl_dof.config.models import BacktestConfig, FeatureConfig, ForecastConfig
 from fpl_dof.forecast import baselines
 from fpl_dof.forecast.features import (
+    CROWD_COLUMNS,
     FIXTURE_AT_HOME,
     FIXTURE_OPPONENT,
     FIXTURE_TEAM,
@@ -966,7 +967,7 @@ def fold_rows(
     )
     if features.empty:
         return pd.DataFrame()
-    wanted = ["player_code", "position", "price", *OUTCOME_COLUMNS]
+    wanted = ["player_code", "position", "price", *CROWD_COLUMNS, *OUTCOME_COLUMNS]
     outcomes = history[
         (history["season"] == season)
         & (history["gameweek"] == gameweek)

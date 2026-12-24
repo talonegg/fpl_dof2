@@ -52,6 +52,7 @@ def run(ctx: StageContext) -> StageResult:
         player_gameweek=read_table_optional(silver, season, Table.PLAYER_GAMEWEEK),
         metrics=read_table_optional(silver, season, Table.PLAYER_METRIC),
         match_odds=read_table_optional(silver, season, Table.TEAM_MATCH_EXPECTATION),
+        price_history=read_table_optional(silver, season, Table.PRICE_HISTORY),
     )
     rows, unavailable, skipped = as_if_played(
         inputs,

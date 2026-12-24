@@ -87,6 +87,34 @@
    "aliases": [],
    "artefacts": {
     "plan": null,
+    "week": "week_a_blend.json"
+   },
+   "description": "Average of a cautious Model A, a direct points model and a linear one, with ownership and transfers. In shadow.",
+   "digest": "<masked>",
+   "id": "a_blend",
+   "label": "A blend",
+   "plan": false,
+   "published": true,
+   "role": "experiment"
+  },
+  {
+   "aliases": [],
+   "artefacts": {
+    "plan": null,
+    "week": "week_a_blend_wide.json"
+   },
+   "description": "The A blend, also reading form across seasons, price movement, role and opponent history. In shadow.",
+   "digest": "<masked>",
+   "id": "a_blend_wide",
+   "label": "A blend, fuller inputs",
+   "plan": false,
+   "published": true,
+   "role": "experiment"
+  },
+  {
+   "aliases": [],
+   "artefacts": {
+    "plan": null,
     "week": "week_c3_e2.json"
    },
    "description": "The champion with M2's attack/defence ratings shrunk (rating_prior_matches 8).",
