@@ -32,6 +32,7 @@ from fpl_dof.decision import decide
 from fpl_dof.factory.history import next_state, repriced
 from fpl_dof.factory.registry import Strategy
 from fpl_dof.forecast.backtest import run_isolated
+from fpl_dof.forecast.features import CROWD_COLUMNS
 from fpl_dof.forecast.fit import ColdStartError
 from fpl_dof.forecast.inputs import ForecastInputs, MissingInputError
 from fpl_dof.frames import as_int
@@ -39,6 +40,7 @@ from fpl_dof.optimise.horizon import PlannedWeek
 from fpl_dof.optimise.squad import InfeasibleError, optimise_squad
 from fpl_dof.rules.models import GameRules, Position
 from fpl_dof.rules.realised import Lineup, PlayerPerformance, performances, score_lineup
+from fpl_dof.shadow.a_blend import managers
 from fpl_dof.squad.state import HeldPlayer, Provenance, SquadState
 
 #: The replay's provenance, published with it.
@@ -66,14 +68,20 @@ INPUTS_ABSENT: tuple[type[Exception], ...] = (MissingInputError, ColdStartError)
 
 
 def inputs_at(
-    inputs: ForecastInputs, season: str, gameweek: int, prices: pd.DataFrame | None
+    inputs: ForecastInputs,
+    season: str,
+    gameweek: int,
+    prices: pd.DataFrame | None,
+    *,
+    squad_size: int,
 ) -> ForecastInputs:
     """What was knowable just before ``gameweek``'s deadline in ``season`` (Invariant 5).
 
     Played rows that kicked off before the deadline; each player's price the last ``prices``
     (``price_history``) observation at or before it, else the price FPL recorded for him that
     gameweek, else he is left out (not yet registered); his club that gameweek; every fixture
-    and gameweek from this one on unfinished; odds captured before it.
+    and gameweek from this one on unfinished; odds captured before it; ownership and transfers as
+    FPL counted them at it (:func:`_crowd_at`).
 
     shortcut: no availability news is used, since status is not recorded per deadline (less than
     was known, never more); and a fixture moved after the deadline is seen at its new gameweek.
@@ -92,6 +100,7 @@ def inputs_at(
     odds = inputs.match_odds
     if odds is not None:
         odds = odds[odds["captured_at"] < deadline]
+    as_of = deadline - pd.Timedelta(seconds=1)
     return dataclasses.replace(
         inputs,
         players=_players_at(inputs.players, history, prices, season, gameweek, deadline),
@@ -99,7 +108,41 @@ def inputs_at(
         gameweeks=marked,
         player_gameweek=before,
         match_odds=odds,
-        as_of=(deadline - pd.Timedelta(seconds=1)).to_pydatetime(),
+        price_history=_crowd_at(history, season, gameweek, as_of, squad_size),
+        as_of=as_of.to_pydatetime(),
+    )
+
+
+def _crowd_at(
+    history: pd.DataFrame | None,
+    season: str,
+    gameweek: int,
+    as_of: pd.Timestamp,
+    squad_size: int,
+) -> pd.DataFrame | None:
+    """The gameweek's ownership and transfers as a ``price_history`` capture taken at ``as_of``,
+    from FPL's own count at the deadline; ``None`` where silver recorded none (DL-104).
+
+    The recorded count, not the last capture before the deadline: captures are kept for a rolling
+    window, so an early gameweek of a season would have none.
+    """
+    if history is None or not set(CROWD_COLUMNS) <= set(history.columns):
+        return None
+    so_far = history[(history["season"] == season) & (history["gameweek"] <= gameweek)]
+    rows = so_far[so_far["gameweek"] == gameweek].drop_duplicates("player_code")
+    rows = rows.dropna(subset=list(CROWD_COLUMNS))
+    if rows.empty:
+        return None
+    game = managers(so_far, squad_size).loc[(season, gameweek)]
+    return pd.DataFrame(
+        {
+            "observed_at": as_of,
+            "player_id": rows["player_id"],
+            "player_code": rows["player_code"],
+            "selected_by_percent": rows["selected_by"].astype(float) / game * 100,
+            "transfers_in_event": rows["transfers_in"],
+            "transfers_out_event": rows["transfers_out"],
+        }
     )
 
 
@@ -165,7 +208,7 @@ def replay(
     skipped: dict[int, str] = {}
     for gw in sorted(finished):
         try:
-            at = inputs_at(inputs, rules.season, gw, prices)
+            at = inputs_at(inputs, rules.season, gw, prices, squad_size=rules.squad.size)
             forecast = strategy.forecast(at, rules, config, fitted=today.fitted)
             row, state = _play(
                 strategy, forecast.frame, forecast.captain_line, state, at, rules, config,

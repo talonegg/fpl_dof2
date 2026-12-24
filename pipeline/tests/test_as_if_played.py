@@ -273,7 +273,7 @@ def test_a_deadline_is_shown_nothing_kicked_off_after_it_nor_a_later_price(
 ) -> None:
     """Invariant 5 at the seam: GW3's inputs hold no GW3 row and no price observed after it."""
     inputs, prices, _ = _season(game_rules)
-    at = inputs_at(inputs, SEASON, 3, prices)
+    at = inputs_at(inputs, SEASON, 3, prices, squad_size=15)
     deadline = _deadline(3)
     assert pd.Timestamp(at.as_of) < deadline
     assert current_gameweek(at.gameweeks, at.as_of) == 3
@@ -285,7 +285,7 @@ def test_a_deadline_is_shown_nothing_kicked_off_after_it_nor_a_later_price(
     assert set(at.players["status"]) == {"a"} and set(at.players["news"]) == {""}  # no news then
     assert not at.fixtures.loc[at.fixtures["gameweek"] >= 3, "finished"].any()
     assert at.fixtures.loc[at.fixtures["gameweek"] < 3, "finished"].all()
-    late = inputs_at(inputs, SEASON, 4, prices)
+    late = inputs_at(inputs, SEASON, 4, prices, squad_size=15)
     assert late.players["price"].max() < max(p for _, p in ROSTER) + LATER_RISE
 
 
@@ -446,7 +446,7 @@ def test_the_live_forecast_predicts_an_earlier_deadline_with_its_fitted_weights(
     config = ForecastConfig()
     today = publishable(live_inputs, game_rules, config)
     assert today.fitted is not None
-    at = inputs_at(live_inputs, game_rules.season, 4, None)
+    at = inputs_at(live_inputs, game_rules.season, 4, None, squad_size=game_rules.squad.size)
     earlier = publishable(at, game_rules, config, fitted=today.fitted)
     assert earlier.fitted.models is today.fitted.models
     assert earlier.fitted.deadline < today.fitted.deadline

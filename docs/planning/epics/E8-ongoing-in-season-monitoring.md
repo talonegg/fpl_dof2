@@ -26,7 +26,7 @@ decision.
 | Model verdict | *(model card headline)* | `model-card.md` beside the published artefacts ([DL-21](../../decisions/DL-21.md)) |
 | Overrides this season, and why | *(count; reasons pattern)* | Reasons are a manual note until a reasons file feeds `reconcile(overrides=...)` (§3) |
 | Chips | *(used / remaining; set 1 expires GW19)* | `/review/all`, squad state in `week.json` |
-| Candidates in shadow | `minutes_v2` on in the shipped config; `adaptive_shrinkage`, `duty_term`, `gkp_v2` off, each measured and not clearing the bar (DL-49, DL-50, DL-51); `c3_e2` (E2, rating shrinkage) live from R1.4.2, condition 1 met, six shadow gameweeks to go (DL-98) | `forecast.discrimination` in `config/defaults/forecast.yaml`; `config/strategies/c3_e2.yaml`; the model card |
+| Candidates in shadow | `minutes_v2` on in the shipped config; `adaptive_shrinkage`, `duty_term`, `gkp_v2` off, each measured and not clearing the bar (DL-49, DL-50, DL-51); `c3_e2` (E2, rating shrinkage) live from R1.4.2, condition 1 met, six shadow gameweeks to go (DL-98); `a_blend` (A averaged with two simpler models, plus ownership and transfers) and `a_blend_wide` (the same on almost fifty more inputs) registered, their six gameweeks count from the first published one (DL-104, DL-105) | `forecast.discrimination` in `config/defaults/forecast.yaml`; `config/strategies/c3_e2.yaml`, `a_blend.yaml` and `a_blend_wide.yaml`; `config/experiments/e3_a_blend.yaml` and `e4_a_blend_wide.yaml`; the model card |
 | Next decision point | *(from §4)* | §4 |
 
 ### Decision points

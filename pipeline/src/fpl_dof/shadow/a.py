@@ -41,7 +41,9 @@ Differences from the frozen original, all deliberate (05 §5.2):
 from __future__ import annotations
 
 import dataclasses
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 from typing import Any
 
 import numpy as np
@@ -56,6 +58,7 @@ from fpl_dof.forecast.fit import ColdStartError
 from fpl_dof.forecast.inputs import ForecastInputs
 from fpl_dof.rules.models import GameRules, Position, PositionMap
 from fpl_dof.shadow import c1
+from fpl_dof.shadow.fitting import fit_all
 
 MODEL_NAME = "a_component_xp"
 
@@ -278,40 +281,88 @@ class FittedA:
     def components(self, rows: pd.DataFrame) -> pd.DataFrame:
         """Each row's component rates given he plays, and its club layer. A position with no
         fitted model reads 0 throughout."""
-        saves_per_point = self.rules.scoring.saves_per_point
-        table = pd.DataFrame(
-            0.0,
-            index=rows.index,
-            columns=["p_play", "p_long", "bonus", "goals", "assists", "saves_mean", "saves_var"],
-        )
-        table[AWARD] = 0.0
-        table["nfix"] = rows["nfix"].clip(lower=1).astype(float)
         features = list(input_features(self.config))
-        for position, models in self.models.items():
-            mask = rows["position"] == position
-            if not mask.any():
-                continue
-            x = rows.loc[mask, features]
-            table.loc[mask, "p_play"] = models["play"].predict_proba(x)[:, 1]
-            table.loc[mask, "p_long"] = models["long"].predict_proba(x)[:, 1]
-            table.loc[mask, "bonus"] = models["bonus"].predict(x)
-            for name in ("goals", "assists"):
-                if name in models:
-                    table.loc[mask, name] = models[name].predict(x)
-            if "saves" in models:
-                first, second = floor_moments(
-                    models["saves"].predict(x), saves_per_point, self.config.poisson_support
-                )
-                table.loc[mask, "saves_mean"] = first
-                table.loc[mask, "saves_var"] = second - first**2
-            if models.get(AWARD) is not None:
-                table.loc[mask, AWARD] = models[AWARD].predict_proba(x)[:, 1]
-        return table.join(club_layer(rows, self.config, self.rules))
+        return component_table(
+            rows, self.models, dict.fromkeys(self.models, features), self.config, self.rules
+        )
 
     def predict(self, upcoming: pd.DataFrame) -> pd.DataFrame:
         """``player_code``, ``p_play``, ``mean_if_play`` and ``sd_if_play`` for each player."""
         rows = self.rows(upcoming)
         return summarise(rows, self.components(rows), self.rules)
+
+
+def component_table(
+    rows: pd.DataFrame,
+    fitted: Mapping[str, Mapping[str, Any]],
+    features: Mapping[str, Sequence[str]],
+    config: AConfig,
+    rules: GameRules,
+    club_rows: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Each of ``rows``' component rates given he plays, from :func:`component_fits`' models by
+    position on that position's ``features``, and the club layer, read from ``club_rows`` when a
+    caller has better club rates than the features'."""
+    table = pd.DataFrame(
+        0.0,
+        index=rows.index,
+        columns=["p_play", "p_long", "bonus", "goals", "assists", "saves_mean", "saves_var"],
+    )
+    table[AWARD] = 0.0
+    table["nfix"] = rows["nfix"].clip(lower=1).astype(float)
+    for position, models in fitted.items():
+        mask = rows["position"] == position
+        if not mask.any():
+            continue
+        x = rows.loc[mask, list(features[position])]
+        table.loc[mask, "p_play"] = models["play"].predict_proba(x)[:, 1]
+        table.loc[mask, "p_long"] = models["long"].predict_proba(x)[:, 1]
+        table.loc[mask, "bonus"] = models["bonus"].predict(x)
+        for name in ("goals", "assists"):
+            if name in models:
+                table.loc[mask, name] = models[name].predict(x)
+        if "saves" in models:
+            first, second = floor_moments(
+                models["saves"].predict(x), rules.scoring.saves_per_point, config.poisson_support
+            )
+            table.loc[mask, "saves_mean"] = first
+            table.loc[mask, "saves_var"] = second - first**2
+        if models.get(AWARD) is not None:
+            table.loc[mask, AWARD] = models[AWARD].predict_proba(x)[:, 1]
+    return table.join(club_layer(rows if club_rows is None else club_rows, config, rules))
+
+
+def component_fits(
+    rows: pd.DataFrame,
+    position: Position,
+    features: Sequence[str],
+    kw: dict[str, Any],
+    config: AConfig,
+    rules: GameRules,
+) -> dict[str, partial[Any]]:
+    """The fits, not yet run, of one ``position``'s component models on its training ``rows`` with
+    the HistGBM keywords ``kw``; empty when none of them played."""
+    played = rows[rows.minutes > 0]
+    if played.empty:
+        return {}
+    names = list(features)
+    x = played[names]
+    long = played.minutes >= rules.scoring.long_play_minutes
+    fits: dict[str, partial[Any]] = {
+        "play": partial(_classifier, kw, rows[names], rows.minutes > 0),
+        "long": partial(_classifier, kw, x, long),
+        "bonus": partial(_rate, kw, x, played.bonus),
+    }
+    if position is Position.GKP:
+        fits["saves"] = partial(_rate, kw, x, played.saves)
+    else:
+        fits["goals"] = partial(_rate, kw, x, played.goals)
+        fits["assists"] = partial(_rate, kw, x, played.assists)
+    recorded = played[played[AWARD].notna()]
+    awards = rules.scoring.defensive_contribution[position]
+    if awards > 0 and len(recorded) > config.defensive_contribution_minimum_rows:
+        fits[AWARD] = partial(_classifier, kw, recorded[names], recorded[AWARD])
+    return fits
 
 
 def fit_as_of(
@@ -332,28 +383,16 @@ def fit_as_of(
         "early_stopping": config.early_stopping,
         "random_state": config.seed,
     }
-    awards = rules.scoring.defensive_contribution
+    fits = {
+        (position.value, name): fit
+        for position in Position
+        for name, fit in component_fits(
+            train[train.position == position.value], position, features, kw, config, rules
+        ).items()
+    }
     models: dict[str, dict[str, Any]] = {}
-    for position in Position:
-        p = train[train.position == position.value]
-        played = p[p.minutes > 0]
-        if played.empty:
-            continue
-        x = played[features]
-        m: dict[str, Any] = {
-            "play": _classifier(kw, p[features], p.minutes > 0),
-            "long": _classifier(kw, x, played.minutes >= rules.scoring.long_play_minutes),
-            "bonus": _rate(kw, x, played.bonus),
-        }
-        if position is Position.GKP:
-            m["saves"] = _rate(kw, x, played.saves)
-        else:
-            m["goals"] = _rate(kw, x, played.goals)
-            m["assists"] = _rate(kw, x, played.assists)
-        recorded = played[played[AWARD].notna()]
-        if awards[position] > 0 and len(recorded) > config.defensive_contribution_minimum_rows:
-            m[AWARD] = _classifier(kw, recorded[features], recorded[AWARD])
-        models[position.value] = m
+    for (position, name), model in fit_all(fits, rows=len(train), config=config).items():
+        models.setdefault(position, {})[name] = model
     return FittedA(
         config=config,
         rules=rules,
@@ -401,6 +440,8 @@ __all__ = [
     "FittedA",
     "build_features",
     "club_layer",
+    "component_fits",
+    "component_table",
     "fit_as_of",
     "floor_moments",
     "forecast",

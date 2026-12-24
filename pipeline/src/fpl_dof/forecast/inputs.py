@@ -59,5 +59,9 @@ class ForecastInputs:
     for this season and the seasons before it. What A_odds reads; absent unless an odds source
     is enabled."""
 
+    price_history: pd.DataFrame | None = None
+    """Silver ``price_history``: each capture of every player's ownership and of the transfers made
+    since the last deadline. What the A blend reads for the gameweek being decided (DL-104)."""
+
 
 __all__ = ["ForecastInputs"]
