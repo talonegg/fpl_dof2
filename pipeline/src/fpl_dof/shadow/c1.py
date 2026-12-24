@@ -37,7 +37,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Any, ClassVar, Protocol
 
 import numpy as np
 import pandas as pd
@@ -451,6 +451,8 @@ class C1Predictor:
     """
 
     name = MODEL_NAME
+    #: Fold columns beyond C1's, recorded at the deadline, that the model reads for the gameweek.
+    deadline_columns: ClassVar[tuple[str, ...]] = ()
 
     def __init__(self, config: ForecastConfig, rules: GameRules) -> None:
         self.config = config
@@ -495,6 +497,7 @@ class C1Predictor:
                 "season": self.season,
                 "gameweek": gameweek,
                 **dict.fromkeys(ROLL_SRC, np.nan),
+                **{c: features[c].to_numpy() for c in self.deadline_columns if c in features},
             }
         )
         predicted = self.fitted.predict(upcoming).set_index("player_code")

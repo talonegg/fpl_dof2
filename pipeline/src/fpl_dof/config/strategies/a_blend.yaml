@@ -1,0 +1,17 @@
+# Experiment e3 (experiments/e3_a_blend.yaml, DL-104): the average of A fitted more cautiously, a
+# direct points model and a linear one, on A's inputs plus ownership and transfers. Graded by the
+# standing backtest and live in shadow for its six gameweeks; never the live advice.
+id: a_blend
+label: A blend
+description: Average of a cautious Model A, a direct points model and a linear one, with ownership and transfers. In shadow.
+role: experiment
+published: true # in shadow (DL-104)
+forecaster:
+  type: recipe
+  model: a_blend_crowd # shadow/a_blend.py; hyperparameters and seed in forecast.a_blend
+  config: {}
+  training_window: all_seasons # as A
+policy:
+  captain_rule: price_position # as A, so the two differ only in their forecast
+  plan: false # one gameweek at a time, as every shadow model (DL-98)
+requires: [player_gameweek, fixture, price_history] # nothing captured this gameweek: no advice

@@ -1,0 +1,40 @@
+# A declared experiment (MOD-09, 05 section 5.3). The loader is fpl_dof.factory.experiments.load_declared.
+# DL-104. Written 2026-12-24, before the standing backtest graded the variant; what the owner's
+# question had already shown by then is under `results`, labelled as exploration.
+id: e3_a_blend
+hypothesis: >
+  Forecasters that work differently make different mistakes, so the average of a component model, a
+  direct points model and a linear one ranks players better than the component model alone. Ownership
+  and transfers at the deadline add what A cannot see: what managers have read about who will play
+  and who is in form.
+falsifier: >
+  a_blend does not improve on a in the held-out seasons: on the standing backtest's own predictions,
+  the paired mean delta per gameweek in Spearman is not better with a 95% bootstrap interval that
+  excludes zero; or its top-N precision is worse with one that excludes zero. Live, its rolling
+  accuracy is worse than a's over its first six shadow gameweeks.
+baseline: a
+variant: a_blend
+metrics: [spearman, mae, top_n_precision]
+decision_rule: >
+  A model change (E8 section 5): promoted only if condition 1 (held-out regression improves),
+  condition 2 (six shadow gameweeks live without degrading) and condition 3 (explicable in advance,
+  above) all hold, and the owner has decided how a blend is explained in the app (DL-104). Promotion
+  waits for an owner decision in a DL entry.
+length: walk-forward over backtest.training_seasons, then at least six live shadow gameweeks
+graded_by: both
+decision: open
+results: >
+  EXPLORATION, before the standing backtest graded it; no CI record yet. Local walk-forward of this
+  module, 2024/25 and 2025/26, GW5 to GW38, refitted every four gameweeks, 68 gameweeks. a_blend
+  minus an A refitted the same way, mean per gameweek with 95% bootstrap interval - Spearman +0.013
+  [+0.005, +0.020], points per player of its top 20 +0.26 [+0.09, +0.43], MAE over everyone -0.018
+  [-0.024, -0.013]. A squad picked afresh each gameweek under the budget scored +4.8 [+1.3, +8.3]
+  (62.97 against 58.21); the research version of the same model +3.7 [+0.5, +7.1].
+  2026/27 GW6 to GW16, 11 gameweeks, ownership and transfers as captured before each deadline.
+  A SECOND LOOK, since a fuller blend had been scored on them first - Spearman +0.015 [+0.000,
+  +0.029], top 20 +0.24 [-0.05, +0.52], MAE +0.005 [-0.003, +0.014], squad points -1.6 [-7.1, +3.1].
+  The fuller blend (about 55 candidate inputs beside A's) against this one, squad points -
+  +1.5 [-1.3, +4.2] on the two past seasons with the same training seasons, +2.5 [-0.1, +5.2]
+  against the research version, and +6.0 [+1.6, +10.6] on 2026/27, trained from 2022/23. This one
+  shipped by the rule set before those comparisons (DL-104); they are the case for trying the
+  fuller inputs next.

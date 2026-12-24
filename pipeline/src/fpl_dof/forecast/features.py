@@ -57,6 +57,10 @@ FIXTURE_OPPONENT = "fixture_opponent_team_id"
 FIXTURE_AT_HOME = "fixture_at_home"
 FIXTURE_COLUMNS: tuple[str, ...] = (FIXTURE_TEAM, FIXTURE_OPPONENT, FIXTURE_AT_HOME)
 
+#: Silver's counts of what managers did for a gameweek, taken at its deadline: known before kickoff,
+#: as its price is, and so carried into the fold a predictor sees (DL-104).
+CROWD_COLUMNS: tuple[str, ...] = ("selected_by", "transfers_in", "transfers_out")
+
 
 def congestion_feature_name(config: FeatureConfig) -> str:
     """How many matches the player's club has just played. The rotation signal (E10-S1).
@@ -575,6 +579,7 @@ def training_frame(
 
 
 __all__ = [
+    "CROWD_COLUMNS",
     "FIXTURE_AT_HOME",
     "FIXTURE_COLUMNS",
     "FIXTURE_OPPONENT",

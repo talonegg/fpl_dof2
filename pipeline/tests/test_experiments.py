@@ -290,10 +290,14 @@ def test_declared_experiments_load_against_the_shipped_registry() -> None:
         "d21_chip_timing",
         "e1_bonus_spread",
         "e2_rating_prior",
+        "e3_a_blend",
         "f1_card_rates",
         "f3_training_window",
     }
-    assert all(e.baseline == "c3" for e in declared if e.kind == "forecast")
+    # The champion is the baseline, save for the blend, which must beat the model it is built on.
+    baselines = {e.id: e.baseline for e in declared if e.kind == "forecast"}
+    assert baselines.pop("e3_a_blend") == "a"
+    assert set(baselines.values()) == {"c3"}
     # A decision experiment names replay arms, not strategies (EXP-02).
     assert {e.id for e in declared if e.kind == "decision"} == {"d21_chip_timing"}
 
@@ -346,7 +350,7 @@ def _registry_backtest(game_rules: GameRules) -> tuple[pd.DataFrame, Config, For
     forecast = config.forecast.model_copy(
         update={
             name: getattr(config.forecast, name).model_copy(update={"early_stopping": False})
-            for name in ("c1", "a")
+            for name in ("c1", "a", "a_blend")
         }
     )
     config = config.model_copy(

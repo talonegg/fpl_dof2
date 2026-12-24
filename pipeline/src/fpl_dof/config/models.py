@@ -1312,6 +1312,77 @@ class AConfig(BoostedFeatureConfig):
         return self
 
 
+class ABlendConfig(AConfig):
+    """The A blend's tunables (``shadow/a_blend.py``, DL-104, DP-06): A's own, refitted more
+    cautiously, the ownership and transfer features' bounds, and the linear member's.
+
+    The values are those walked forward over 2024/25 and 2025/26; none was searched beyond the one
+    cautious setting tried. Changing one is a model change, graded before it ships (E8 §5).
+    """
+
+    max_iter: int = Field(
+        default=300,
+        gt=0,
+        description="Boosting stages per HistGBM: twice A's, each step half A's size.",
+    )
+    learning_rate: float = Field(
+        default=0.025, gt=0, le=1, description="Shrinkage per stage, half A's: slower and smoother."
+    )
+    min_samples_leaf: int = Field(
+        default=80, gt=0, description="Rows per leaf, above A's 50, so a leaf is less one player's."
+    )
+    max_leaf_nodes: int = Field(
+        default=15, gt=1, description="Leaves per tree, half the library's 31: shallower trees."
+    )
+    l2_regularization: float = Field(
+        default=20.0, ge=0, description="Penalty on a leaf's value; pulls a thin leaf toward zero."
+    )
+    max_features: float = Field(
+        default=0.3,
+        gt=0,
+        le=1,
+        description=(
+            "Share of the features each split may choose from. Many of A's rolling features say "
+            "nearly the same thing; sampling them stops one taking every split."
+        ),
+    )
+    ownership_floor: float = Field(
+        default=1e-5,
+        gt=0,
+        lt=1,
+        description="Lowest share of managers read before taking the log: about 100 in 10 million.",
+    )
+    owners_floor: float = Field(
+        default=2000.0,
+        gt=0,
+        description=(
+            "Fewest owners last gameweek a player's transfers are measured against, so a handful "
+            "of purchases of an unowned player is not a stampede."
+        ),
+    )
+    net_transfers_minimum: float = Field(
+        default=-1.0, description="Lowest net transfers per owner read: every owner sold him."
+    )
+    net_transfers_maximum: float = Field(
+        default=3.0, description="Highest net transfers per owner read: his owners quadrupled."
+    )
+    purchases_per_managers: float = Field(
+        default=10_000.0,
+        gt=0,
+        description="Purchases are read per this many managers, then logged.",
+    )
+    linear_penalties: tuple[float, ...] = Field(
+        default=(100.0, 1000.0, 5000.0, 20_000.0),
+        min_length=1,
+        description="Ridge penalties the linear member chooses from, by leave-one-out error.",
+    )
+    linear_quantiles: int = Field(
+        default=200,
+        gt=1,
+        description="Quantiles used to spread each of the linear member's features to a normal.",
+    )
+
+
 class AOddsConfig(_Section):
     """A_odds' team layer: where the betting market replaces A's club xG (``shadow/a_odds.py``,
     MOD-05, DP-06). A's own tunables are ``forecast.a``. The values are the frozen candidate's
@@ -1495,6 +1566,7 @@ class ForecastConfig(_Section):
     c1: C1Config = C1Config()
     a: AConfig = AConfig()
     a_odds: AOddsConfig = AOddsConfig()
+    a_blend: ABlendConfig = ABlendConfig()
 
 
 class ChipReplayConfig(_Section):

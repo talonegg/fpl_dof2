@@ -272,6 +272,7 @@ def pytest_configure(config: pytest.Config) -> None:
 #: same worker, so each is built once a run rather than once a worker.
 SHARED_FIXTURES = frozenset(
     {
+        "a_blend_frame",
         "a_odds_frame",
         "adaptive_walk_result",
         "advised",

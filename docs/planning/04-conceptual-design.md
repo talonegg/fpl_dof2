@@ -181,7 +181,9 @@ name is rejected. A failing non-essential source removes its fields and nothing 
 
 Identity is FPL's stable player `code`; season-local ids never cross a season (DL-19, DL-52).
 `player_gameweek` is one row per player **per fixture**, so doubles and postponements are not special
-cases, and carries `kickoff_time` as its knowability boundary. `player_advanced` and `player_metric`
+cases, and carries `kickoff_time` as its knowability boundary; its ownership and transfers
+(`selected_by`, `transfers_in`, `transfers_out`) are FPL's counts at the gameweek's deadline, so
+they are knowable at it (DL-104). `player_advanced` and `player_metric`
 carry `as_of_gameweek` and `observed_at`, and the crosswalk records each source's `ingress`
 (DL-83). `price_history`, `player_gameweek`, `player_advanced` and `player_metric` accumulate across
 runs rather than being rebuilt (`APPENDED` in `stages/transform.py`, 03 §7.1). `player_live` and
@@ -480,7 +482,8 @@ folds in 27 min, mostly `c1`; `backtest.yml` allows 150 min.
   if a first deadline cannot meet it), then the full decision engine at each deadline, the plan's
   week when it plays a chip — scored by `rules/realised.py`. Everything else is cut to the
   deadline (`inputs_at`, Invariant 5): played rows kicked off before it, prices from
-  `price_history` at it, fixtures unfinished from it, odds captured before it; no availability
+  `price_history` at it, FPL's own count of ownership and transfers at it, fixtures unfinished
+  from it, odds captured before it; no availability
   news, which is not recorded per deadline. A strategy that cannot forecast at a deadline is
   unavailable that gameweek with the reason (a `current_season` model has nothing at GW1).
   Written to `ledger/as_if_played/<run_id>.json` by its own job in `backtest.yml`, published as
@@ -889,7 +892,8 @@ single home of its id, label, description and role (MOD-03):
 | `requires` | The silver tables the strategy reads |
 
 Registered ([DL-87](../decisions/DL-87.md)): `c3`, the champion; `engine`, `c1`, `a` and `a_odds`,
-published challengers. A strategy's digest is the sha256
+published challengers; `c3_e2` ([DL-98](../decisions/DL-98.md)) and `a_blend`
+([DL-104](../decisions/DL-104.md)), experiments in shadow. A strategy's digest is the sha256
 of (entry, code, effective config): its entry and the run config sections it reads (`forecast`,
 `transfers`, `optimiser`, `decision`) as canonical JSON, and the source of the packages that
 decide its advice (`forecast`, `shadow`, `factory`, `optimise`, `decision`, `squad`, `config`)
@@ -906,7 +910,7 @@ read from the registry alone (MOD-04).
 **Shadow mode** — publishing a candidate for comparison without letting it decide — is how a model
 changes mid-season; promotion needs the
 [E8 §5](epics/E8-ongoing-in-season-monitoring.md#5-the-bar-for-changing-the-model-mid-season) bar.
-Four mechanisms, none promoting automatically:
+These are the mechanisms, none promoting automatically:
 
 - **Flagged variants** in the chain, each graded per flag in the backtest (DL-47).
 - **The challenger, `c1`** (`shadow/c1.py`, reached through `Strategy.forecast`, and through
@@ -933,6 +937,13 @@ Four mechanisms, none promoting automatically:
   silver `team_match_expectation` (the forecast inputs' `match_odds`), `requires` it, and records
   "no advice" without odds for the gameweek being decided (DL-87). Tunables are `forecast.a_odds`;
   deviations in [05 §5.2](05-target-architecture.md#52-the-registered-strategies).
+- **The A blend, `a_blend`** (`shadow/a_blend.py`, [DL-104](../decisions/DL-104.md)): per position,
+  points given he plays as the plain average of A's component model fitted more cautiously, a
+  boosted model of the points and a ridge regression, all on A's features plus eight of ownership
+  and transfers; one P(play); A's variance plus the variance of the three means. The harness and
+  the replay read the crowd FPL counted at each deadline (`player_gameweek`), a live run the latest
+  `price_history` capture since the last deadline; without one it records "no advice". Tunables
+  are `forecast.a_blend`; the experiment is `e3_a_blend`.
 - **The monolith**, backtest only (DL-53).
 - **The retired prospective harness**: five models frozen before each deadline until the switch
   gameweek (DL-87). Its record still publishes in `models.json` under the registry ids for the

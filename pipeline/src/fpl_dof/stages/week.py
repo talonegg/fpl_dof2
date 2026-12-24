@@ -198,6 +198,7 @@ def run(ctx: StageContext) -> StageResult:
             player_gameweek=player_gameweek,
             metrics=read_table_optional(silver, season, Table.PLAYER_METRIC),
             match_odds=read_table_optional(silver, season, Table.TEAM_MATCH_EXPECTATION),
+            price_history=read_table_optional(silver, season, Table.PRICE_HISTORY),
         ),
         champion=Forecast(
             frame=champion_frame,
