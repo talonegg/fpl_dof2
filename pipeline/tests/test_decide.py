@@ -210,6 +210,13 @@ def _history(players: pd.DataFrame, fixtures: pd.DataFrame, season: str) -> pd.D
                         "saves": (as_int(p.player_id) + as_int(fx.gameweek)) % 5 if minutes else 0,
                         "goals_conceded": as_int(fx.gameweek) % 3,
                         "defensive_contribution": (as_int(p.player_id) * 7) % 15,
+                        # What managers did (shadow/a_blend.py), as FPL counts it at the deadline.
+                        "selected_by": 10_000 * (1 + as_int(p.player_id) % 9),
+                        "transfers_in": 500 * ((as_int(p.player_id) + as_int(fx.gameweek)) % 6),
+                        "transfers_out": 300 * ((as_int(p.player_id) * as_int(fx.gameweek)) % 5),
+                        "threat": 4.0 * ((as_int(p.player_id) + as_int(fx.gameweek)) % 8),
+                        "creativity": 3.0 * ((as_int(p.player_id) * 3) % 7),
+                        "influence": 5.0 * ((as_int(p.player_id) + 2) % 6),
                     }
                 )
     return pd.DataFrame(rows)
@@ -248,9 +255,28 @@ def _snapshot(rules: GameRules) -> tuple[ForecastInputs, Forecast]:
         match_odds=match_odds(
             fixtures[fixtures["gameweek"] == HORIZON[0]], rules.season, as_of - pd.Timedelta(days=1)
         ),
+        price_history=crowd_capture(players, as_of - pd.Timedelta(hours=2)),
     )
     frame = forecast(players, HORIZON, mean=_mean(players))
     return inputs, Forecast(frame=frame, model="xp_v1", fallback_reason=None, captain_line=LINE)
+
+
+def crowd_capture(players: pd.DataFrame, observed_at: pd.Timestamp) -> pd.DataFrame:
+    """Silver ``price_history`` rows of one capture (what the A blend reads)."""
+    ids = players["player_id"]
+    return pd.DataFrame(
+        {
+            "observed_at": observed_at,
+            "player_id": ids,
+            "player_code": players["code"],
+            "price": players["price"],
+            "selected_by_percent": 2.0 + ids % 9,
+            "transfers_in_event": 400 * (ids % 7),
+            "transfers_out_event": 250 * (ids % 5),
+            "cost_change_event": 0.0,
+            "cost_change_start": 0.0,
+        }
+    )
 
 
 def _club(team_id: int) -> str:

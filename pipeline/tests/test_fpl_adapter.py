@@ -22,6 +22,7 @@ import pytest
 import respx
 
 from fpl_dof.config.models import HttpConfig, RateLimitConfig, RetryConfig
+from fpl_dof.silver.tables import Table, validate
 from fpl_dof.sources.base import IngestRequest
 from fpl_dof.sources.bronze import BronzeStore
 from fpl_dof.sources.errors import SourceContractError
@@ -328,6 +329,9 @@ def test_a_summary_fetched_mid_gameweek_keeps_only_the_finished_gameweeks(
             "total_points": 2 if gameweek == 1 else 0,
             "value": element["now_cost"],
             "selected": 1000,
+            "transfers_in": 70 * gameweek,
+            "transfers_out": 30 * gameweek,
+            **{"threat": "12.0", "creativity": "3.5", "influence": "20.4"},  # text, as FPL sends it
             **dict.fromkeys(counts, 0),
         }
 
@@ -336,6 +340,10 @@ def test_a_summary_fetched_mid_gameweek_keeps_only_the_finished_gameweeks(
     )
     frame = adapter._player_gameweek(bootstrap, IngestRequest(run_id="run-1", player_limit=1), [])
     assert frame["gameweek"].tolist() == [1], "the gameweek in play is not a result"
+    kept = frame[["selected_by", "transfers_in", "transfers_out"]].iloc[0].tolist()
+    assert kept == [1000, 70, 30]  # what managers did at its deadline (DL-104)
+    silver = validate(Table.PLAYER_GAMEWEEK, frame)
+    assert silver[["threat", "creativity", "influence"]].iloc[0].tolist() == [12.0, 3.5, 20.4]
 
 
 def test_player_limit_is_honoured_and_warned_about(

@@ -37,7 +37,7 @@ from fpl_dof.obs.logging import get_logger
 from fpl_dof.optimise.captain import PricePositionLine
 from fpl_dof.optimise.frame import STRATEGY_COLUMN, STRATEGY_DIGEST_COLUMN
 from fpl_dof.rules.models import GameRules
-from fpl_dof.shadow import a, a_odds, c1
+from fpl_dof.shadow import a, a_blend, a_odds, c1
 from fpl_dof.silver.tables import LIVE_TABLES, Table
 
 log = get_logger(__name__)
@@ -50,6 +50,7 @@ _CHALLENGERS: dict[str, ModuleType] = {
     c1.MODEL_NAME: c1,
     a.MODEL_NAME: a,
     a_odds.MODEL_NAME: a_odds,
+    a_blend.MODEL_NAME: a_blend,
 }
 #: Forecaster models :meth:`Strategy.forecast` runs as a refitted recipe (``xp_v0`` is ``xp_v1``'s
 #: cold-start fallback, not a strategy's model). A published strategy must name one of these.
@@ -136,10 +137,10 @@ class Strategy(_Entry):
         """This strategy's forecast frame, validated and stamped with its id and digest.
 
         Live entry points: the ``xp_v1`` recipe (with its ``xp_v0`` cold-start fallback) and the
-        challengers in ``shadow/`` (C1, A, A_odds), each on the shipped forecast config with this
-        entry's overrides, each with its own variance and captain line. A ``frozen`` forecaster
-        has no live code; asking for one is an error, never a quiet substitute (and the registry
-        refuses to publish one, :func:`unrunnable`).
+        challengers in ``shadow/`` (C1, A, A_odds, A_blend), each on the shipped forecast config
+        with this entry's overrides, each with its own variance and captain line. A ``frozen``
+        forecaster has no live code; asking for one is an error, never a quiet substitute (and the
+        registry refuses to publish one, :func:`unrunnable`).
         A required silver table that is absent or empty is a :class:`MissingInputError` naming it,
         so the stage records "no advice", and which table it waits for, rather than a forecast on
         missing data. ``fitted``, an earlier :attr:`Forecast.fitted` of this strategy, predicts with
@@ -186,6 +187,8 @@ class Strategy(_Entry):
             return c1.C1Predictor(forecast_config, rules)
         if self.forecaster.model == a.MODEL_NAME:
             return a.APredictor(forecast_config, rules)
+        if self.forecaster.model == a_blend.MODEL_NAME:
+            return a_blend.ABlendPredictor(forecast_config, rules)
         if self.forecaster.model == a_odds.MODEL_NAME:
             if inputs is None or _is_empty(inputs, Table.TEAM_MATCH_EXPECTATION):
                 raise ValueError(f"{self.id}: needs the {Table.TEAM_MATCH_EXPECTATION.value} odds")
@@ -247,6 +250,7 @@ _INPUT_OF_TABLE = {
     Table.PLAYER_SEASON_HISTORY: "history",
     Table.PLAYER_METRIC: "metrics",
     Table.TEAM_MATCH_EXPECTATION: "match_odds",
+    Table.PRICE_HISTORY: "price_history",
 }
 
 

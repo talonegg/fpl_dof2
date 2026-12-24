@@ -1301,6 +1301,11 @@ class FplApiAdapter(SourceAdapter):
                         "expected_goals_conceded": row.get("expected_goals_conceded"),
                         "price": float(row["value"]) / divisor,
                         "selected_by": row.get("selected"),
+                        "transfers_in": row.get("transfers_in"),
+                        "transfers_out": row.get("transfers_out"),
+                        "threat": row.get("threat"),
+                        "creativity": row.get("creativity"),
+                        "influence": row.get("influence"),
                         "total_points": int(row["total_points"]),
                     }
                 )
