@@ -126,10 +126,11 @@ def test_conformance_produces_a_valid_per_gameweek_table(
     assert set(frame.columns) == set(columns_for(Table.PLAYER_GAMEWEEK))
     validate(Table.PLAYER_GAMEWEEK, frame)  # raises if the schema is not satisfied
     assert set(frame["season"]) == set(SEASONS)
-    # What managers did at each deadline, from the archive's own columns (DL-104).
+    # What managers did at each deadline and FPL's indices of the match, from the archive's own
+    # columns (DL-104, DL-105).
     keys = ["player_id", "gameweek", "fixture_id"]
     names = {"element": "player_id", "GW": "gameweek", "fixture": "fixture_id"}
-    flows = ["transfers_in", "transfers_out"]
+    flows = ["transfers_in", "transfers_out", "threat", "creativity", "influence"]
     for season in SEASONS:
         source = pd.read_csv(FIXTURES / f"{season_slug(season)}_merged_gw.csv")
         rows = frame.loc[frame["season"] == season, [*keys, *flows]]

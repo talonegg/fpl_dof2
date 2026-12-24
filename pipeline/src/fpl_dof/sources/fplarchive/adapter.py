@@ -96,6 +96,9 @@ _MEASURED_LATER = (
     "expected_goals_conceded",
 )
 
+#: FPL's own indices of a match (DL-105). Null where the season's file has no such column.
+_INDICES = ("threat", "creativity", "influence")
+
 REQUIRED_GAMEWEEK_COLUMNS = (
     "GW",
     "element",
@@ -448,6 +451,7 @@ class ArchiveAdapter(SourceAdapter):
                     "selected_by": _as_int(record.get("selected")),
                     "transfers_in": _as_int(record.get("transfers_in")),
                     "transfers_out": _as_int(record.get("transfers_out")),
+                    **{name: _as_float(record.get(name)) for name in _INDICES},
                     "total_points": _as_int(record.get("total_points")) or 0,
                 }
             )

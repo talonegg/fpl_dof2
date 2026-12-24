@@ -255,6 +255,10 @@ class PlayerGameweekSchema(pa.DataFrameModel):
     transfers_in: Series[int] | None = pa.Field(ge=0, nullable=True)
     """Managers who bought him for this gameweek, counted at its deadline: known before kickoff."""
     transfers_out: Series[int] | None = pa.Field(ge=0, nullable=True)
+    # FPL's own indices of the match, optional as above (DL-105).
+    threat: Series[float] | None = pa.Field(nullable=True)
+    creativity: Series[float] | None = pa.Field(nullable=True)
+    influence: Series[float] | None = pa.Field(nullable=True)
     total_points: Series[int]
 
     class Config:
