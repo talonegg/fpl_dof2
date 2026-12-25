@@ -19,10 +19,11 @@
  */
 import { chromium, devices } from "playwright";
 import { mkdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { CONTRACT_VERSION } from "./contract-version.mjs";
 
 const baseUrl = process.argv[2] ?? "http://127.0.0.1:4173";
-const outputDir = new URL("./screenshots/", import.meta.url).pathname.replace(/^\//, "");
+const outputDir = fileURLToPath(new URL("./screenshots/", import.meta.url));
 mkdirSync(outputDir, { recursive: true });
 
 const VIEWPORTS = [
@@ -891,7 +892,7 @@ notes.push("\n== progressive web app ==");
 
     // `index.html` restates two token values as `theme-color` metas because a meta tag cannot read a
     // custom property. This is the check that keeps the restatement honest.
-    const tokensCss = readFileSync(new URL("../src/tokens.css", import.meta.url).pathname.replace(/^\//, ""), "utf8");
+    const tokensCss = readFileSync(new URL("../src/tokens.css", import.meta.url), "utf8");
     const tokenValue = (block, name) => new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`).exec(block)?.[1];
     const lightBlock = /^:root \{([\s\S]*?)\n\}/m.exec(tokensCss)[1];
     const darkBlock = /^:root\[data-theme="dark"\] \{([\s\S]*?)\n\}/m.exec(tokensCss)[1];
