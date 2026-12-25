@@ -20,8 +20,9 @@
 .model-segmented { display: inline-flex; border: 1px solid currentColor; border-radius: 999px; overflow: hidden; }
 .model-segmented .model-toggle-button { min-height: 44px; min-width: 44px; padding: 0 0.9rem; touch-action: manipulation; }
 .model-toggle-button:focus-visible, .model-select select:focus-visible { outline: 3px solid #2f6fed; outline-offset: 2px; }
-.model-select { display: none; align-items: center; gap: 0.5rem; }
-.model-select select { min-height: 44px; font: inherit; font-size: 1rem; padding: 0 0.6rem; border-radius: 8px; color: inherit; background: transparent; border: 1px solid currentColor; }
+.model-select { display: none; align-items: center; gap: 0.5rem; max-width: 100%; }
+/* A native select is as wide as its longest option, so it must be allowed to shrink (NFR-14). */
+.model-select select { min-width: 0; max-width: 100%; min-height: 44px; font: inherit; font-size: 1rem; padding: 0 0.6rem; border-radius: 8px; color: inherit; background: transparent; border: 1px solid currentColor; }
 .model-select-label { font-weight: 600; }
 @media (max-width: 767px) {
   .model-segmented { display: none; }
