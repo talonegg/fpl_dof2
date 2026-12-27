@@ -1,8 +1,8 @@
 {
   "gameweek": 18,
-  "run_id": "20261227T084444Z-8b8c7c3f",
-  "recorded_at": "2026-12-27T08:44:44.856360Z",
-  "trigger": "change:status",
+  "run_id": "20261227T090200Z-e832778a",
+  "recorded_at": "2026-12-27T09:02:00.953164Z",
+  "trigger": "schedule",
   "advised": {
     "gameweek": 18,
     "squad": [
@@ -334,8 +334,8 @@
         "id": "c3",
         "digest": "da4973cb8fe45ac9f93a371aa6802a3188fd5a09b984ea26eaa88bce0f651deb"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -654,8 +654,8 @@
         "id": "a",
         "digest": "0fb5d23d17ad86c08d69fe6b10dc9cdc76a84f9181a1969637d4fd38fff15142"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -974,8 +974,8 @@
         "id": "a_odds",
         "digest": "417a77ca17c768c9bbf7da7c85c2e1b787c35d9827a5e35a45577732372df6ee"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "no_advice": "no advice: MissingOddsError: no match odds knowable before the gameweek 18 deadline",
       "missing": [
         "team_match_expectation"
@@ -988,8 +988,8 @@
         "id": "c1",
         "digest": "c75935100f3f4a15b9dd1da20c4977c982a6de57e07cd2087d8430f9a425813f"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1308,8 +1308,8 @@
         "id": "engine",
         "digest": "cc7589855ed7ba4516a2ce5c47472b4e2df23a0c511864c3898a6b48f75174f6"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1628,8 +1628,8 @@
         "id": "a_blend",
         "digest": "609772e74a87cc305eb312c152a6a95eabb2949982a90b85e1325ef0d0e34545"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1948,8 +1948,8 @@
         "id": "a_blend_wide",
         "digest": "86285bbd690b22096cfbdf1e904681868d31ee226845ec836be0bd33b854ffc1"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -2268,8 +2268,8 @@
         "id": "c3_e2",
         "digest": "d93eb066092e4cf065ceb8558b01fb802d82d3cec8a07db7afb00ec8945b5a07"
       },
-      "as_of": "2026-12-27T08:44:44.856360Z",
-      "trigger": "change:status",
+      "as_of": "2026-12-27T09:02:00.953164Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
