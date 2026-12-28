@@ -1,8 +1,8 @@
 {
   "gameweek": 18,
-  "run_id": "20261228T005952Z-0a7b230a",
-  "recorded_at": "2026-12-28T00:59:52.223829Z",
-  "trigger": "change:prices,results",
+  "run_id": "20261228T100028Z-0524f2ab",
+  "recorded_at": "2026-12-28T10:00:28.937784Z",
+  "trigger": "schedule",
   "advised": {
     "gameweek": 18,
     "squad": [
@@ -334,8 +334,8 @@
         "id": "c3",
         "digest": "da4973cb8fe45ac9f93a371aa6802a3188fd5a09b984ea26eaa88bce0f651deb"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -654,8 +654,8 @@
         "id": "a",
         "digest": "0fb5d23d17ad86c08d69fe6b10dc9cdc76a84f9181a1969637d4fd38fff15142"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -974,8 +974,8 @@
         "id": "a_odds",
         "digest": "417a77ca17c768c9bbf7da7c85c2e1b787c35d9827a5e35a45577732372df6ee"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "no_advice": "no advice: MissingOddsError: no match odds knowable before the gameweek 18 deadline",
       "missing": [
         "team_match_expectation"
@@ -988,8 +988,8 @@
         "id": "c1",
         "digest": "c75935100f3f4a15b9dd1da20c4977c982a6de57e07cd2087d8430f9a425813f"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1308,8 +1308,8 @@
         "id": "engine",
         "digest": "cc7589855ed7ba4516a2ce5c47472b4e2df23a0c511864c3898a6b48f75174f6"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1628,8 +1628,8 @@
         "id": "a_blend",
         "digest": "609772e74a87cc305eb312c152a6a95eabb2949982a90b85e1325ef0d0e34545"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1655,31 +1655,31 @@
           156,
           60,
           124,
-          13,
           4,
+          13,
           68,
           106,
           109,
           115
         ],
         "bench_order": [
-          167,
           332,
+          167,
           64
         ],
         "reserve_goalkeeper": 496,
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-5-2",
-        "expected_points": 55.06
+        "expected_points": 55.087
       },
       "recommendation": {
-        "rationale": "2 free transfer(s) gain 2.28 expected points",
+        "rationale": "2 free transfer(s) gain 2.33 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 55.0605,
-        "gain_over_roll": 2.2758,
+        "net_expected_points": 55.0871,
+        "gain_over_roll": 2.3269,
         "bank_after": 0.1,
         "moves": [
           {
@@ -1687,14 +1687,14 @@
               "player_id": 257,
               "web_name": "Bassey",
               "price": 4.5,
-              "xp_next": 2.442,
+              "xp_next": 2.446,
               "form_points_per_match": 1.833
             },
             "in": {
               "player_id": 60,
               "web_name": "Hill",
               "price": 6.0,
-              "xp_next": 4.602,
+              "xp_next": 4.643,
               "form_points_per_match": 6.667
             }
           },
@@ -1703,14 +1703,14 @@
               "player_id": 366,
               "web_name": "Wirtz",
               "price": 8.1,
-              "xp_next": 4.218,
+              "xp_next": 4.186,
               "form_points_per_match": 7.0
             },
             "in": {
               "player_id": 156,
               "web_name": "Neto",
               "price": 6.6,
-              "xp_next": 4.941,
+              "xp_next": 4.944,
               "form_points_per_match": 5.333
             }
           }
@@ -1719,7 +1719,7 @@
           {
             "transfers": 0,
             "hit_points": 0,
-            "net_expected_points": 52.78,
+            "net_expected_points": 52.76,
             "gain_over_roll": 0.0,
             "moves": []
           },
@@ -1727,16 +1727,16 @@
             "transfers": 1,
             "hit_points": 0,
             "net_expected_points": 53.63,
-            "gain_over_roll": 0.84,
+            "gain_over_roll": 0.87,
             "moves": [
-              "Rice (\u00a37.4m) -> Neto (\u00a36.6m)"
+              "Bassey (\u00a34.5m) -> Elvedi (\u00a34.5m)"
             ]
           },
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 55.06,
-            "gain_over_roll": 2.28,
+            "net_expected_points": 55.09,
+            "gain_over_roll": 2.33,
             "moves": [
               "Bassey (\u00a34.5m) -> Hill (\u00a36.0m)",
               "Wirtz (\u00a38.1m) -> Neto (\u00a36.6m)"
@@ -1753,8 +1753,8 @@
               40,
               124,
               366,
-              13,
               4,
+              13,
               68,
               106,
               109,
@@ -1763,42 +1763,42 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 52.78,
+            "points_before_hits": 52.76,
             "hit_points": 0,
-            "net_points": 52.78,
+            "net_points": 52.76,
             "gain_over_roll": 0.0
           },
           "optimal_single": {
             "transfers_count": 1,
             "moves": [
               {
-                "player_out_id": 13,
-                "player_out_name": "Rice",
-                "player_in_id": 156,
-                "player_in_name": "Neto",
-                "selling_price": 7.4,
-                "buying_price": 6.6
+                "player_out_id": 257,
+                "player_out_name": "Bassey",
+                "player_in_id": 598,
+                "player_in_name": "Elvedi",
+                "selling_price": 4.5,
+                "buying_price": 4.5
               }
             ],
             "starting": [
               411,
               40,
-              156,
               124,
               366,
               4,
+              13,
               68,
+              598,
               106,
               109,
-              115,
-              332
+              115
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
             "points_before_hits": 53.63,
             "hit_points": 0,
             "net_points": 53.63,
-            "gain_over_roll": 0.84
+            "gain_over_roll": 0.87
           },
           "optimal_overall": {
             "transfers_count": 2,
@@ -1826,8 +1826,8 @@
               156,
               60,
               124,
-              13,
               4,
+              13,
               68,
               106,
               109,
@@ -1835,10 +1835,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 55.06,
+            "points_before_hits": 55.09,
             "hit_points": 0,
-            "net_points": 55.06,
-            "gain_over_roll": 2.28
+            "net_points": 55.09,
+            "gain_over_roll": 2.33
           },
           "all_options": [
             {
@@ -1849,8 +1849,8 @@
                 40,
                 124,
                 366,
-                13,
                 4,
+                13,
                 68,
                 106,
                 109,
@@ -1859,42 +1859,42 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 52.78,
+              "points_before_hits": 52.76,
               "hit_points": 0,
-              "net_points": 52.78,
+              "net_points": 52.76,
               "gain_over_roll": 0.0
             },
             {
               "transfers_count": 1,
               "moves": [
                 {
-                  "player_out_id": 13,
-                  "player_out_name": "Rice",
-                  "player_in_id": 156,
-                  "player_in_name": "Neto",
-                  "selling_price": 7.4,
-                  "buying_price": 6.6
+                  "player_out_id": 257,
+                  "player_out_name": "Bassey",
+                  "player_in_id": 598,
+                  "player_in_name": "Elvedi",
+                  "selling_price": 4.5,
+                  "buying_price": 4.5
                 }
               ],
               "starting": [
                 411,
                 40,
-                156,
                 124,
                 366,
                 4,
+                13,
                 68,
+                598,
                 106,
                 109,
-                115,
-                332
+                115
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
               "points_before_hits": 53.63,
               "hit_points": 0,
               "net_points": 53.63,
-              "gain_over_roll": 0.84
+              "gain_over_roll": 0.87
             },
             {
               "transfers_count": 2,
@@ -1922,8 +1922,8 @@
                 156,
                 60,
                 124,
-                13,
                 4,
+                13,
                 68,
                 106,
                 109,
@@ -1931,10 +1931,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 55.06,
+              "points_before_hits": 55.09,
               "hit_points": 0,
-              "net_points": 55.06,
-              "gain_over_roll": 2.28
+              "net_points": 55.09,
+              "gain_over_roll": 2.33
             }
           ]
         },
@@ -1948,8 +1948,8 @@
         "id": "a_blend_wide",
         "digest": "86285bbd690b22096cfbdf1e904681868d31ee226845ec836be0bd33b854ffc1"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
@@ -1991,15 +1991,15 @@
         "captain": 411,
         "vice_captain": 4,
         "formation": "1-3-5-2",
-        "expected_points": 55.325
+        "expected_points": 55.331
       },
       "recommendation": {
-        "rationale": "2 free transfer(s) gain 1.92 expected points",
+        "rationale": "2 free transfer(s) gain 1.91 expected points",
         "is_roll": false,
         "transfers": 2,
         "hit_points": 0,
-        "net_expected_points": 55.3246,
-        "gain_over_roll": 1.9242,
+        "net_expected_points": 55.3306,
+        "gain_over_roll": 1.9092,
         "bank_after": 0.1,
         "moves": [
           {
@@ -2007,14 +2007,14 @@
               "player_id": 257,
               "web_name": "Bassey",
               "price": 4.5,
-              "xp_next": 2.153,
+              "xp_next": 2.142,
               "form_points_per_match": 1.833
             },
             "in": {
               "player_id": 60,
               "web_name": "Hill",
               "price": 6.0,
-              "xp_next": 4.463,
+              "xp_next": 4.469,
               "form_points_per_match": 6.667
             }
           },
@@ -2023,7 +2023,7 @@
               "player_id": 366,
               "web_name": "Wirtz",
               "price": 8.1,
-              "xp_next": 4.287,
+              "xp_next": 4.297,
               "form_points_per_match": 7.0
             },
             "in": {
@@ -2039,14 +2039,14 @@
           {
             "transfers": 0,
             "hit_points": 0,
-            "net_expected_points": 53.4,
+            "net_expected_points": 53.42,
             "gain_over_roll": 0.0,
             "moves": []
           },
           {
             "transfers": 1,
             "hit_points": 0,
-            "net_expected_points": 54.52,
+            "net_expected_points": 54.54,
             "gain_over_roll": 1.11,
             "moves": [
               "Rice (\u00a37.4m) -> Neto (\u00a36.6m)"
@@ -2055,8 +2055,8 @@
           {
             "transfers": 2,
             "hit_points": 0,
-            "net_expected_points": 55.32,
-            "gain_over_roll": 1.92,
+            "net_expected_points": 55.33,
+            "gain_over_roll": 1.91,
             "moves": [
               "Bassey (\u00a34.5m) -> Hill (\u00a36.0m)",
               "Wirtz (\u00a38.1m) -> Neto (\u00a36.6m)"
@@ -2083,9 +2083,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 53.4,
+            "points_before_hits": 53.42,
             "hit_points": 0,
-            "net_points": 53.4,
+            "net_points": 53.42,
             "gain_over_roll": 0.0
           },
           "optimal_single": {
@@ -2115,9 +2115,9 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 54.52,
+            "points_before_hits": 54.54,
             "hit_points": 0,
-            "net_points": 54.52,
+            "net_points": 54.54,
             "gain_over_roll": 1.11
           },
           "optimal_overall": {
@@ -2155,10 +2155,10 @@
             ],
             "captain_id": 411,
             "captain_name": "Haaland",
-            "points_before_hits": 55.32,
+            "points_before_hits": 55.33,
             "hit_points": 0,
-            "net_points": 55.32,
-            "gain_over_roll": 1.92
+            "net_points": 55.33,
+            "gain_over_roll": 1.91
           },
           "all_options": [
             {
@@ -2179,9 +2179,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 53.4,
+              "points_before_hits": 53.42,
               "hit_points": 0,
-              "net_points": 53.4,
+              "net_points": 53.42,
               "gain_over_roll": 0.0
             },
             {
@@ -2211,9 +2211,9 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 54.52,
+              "points_before_hits": 54.54,
               "hit_points": 0,
-              "net_points": 54.52,
+              "net_points": 54.54,
               "gain_over_roll": 1.11
             },
             {
@@ -2251,10 +2251,10 @@
               ],
               "captain_id": 411,
               "captain_name": "Haaland",
-              "points_before_hits": 55.32,
+              "points_before_hits": 55.33,
               "hit_points": 0,
-              "net_points": 55.32,
-              "gain_over_roll": 1.92
+              "net_points": 55.33,
+              "gain_over_roll": 1.91
             }
           ]
         },
@@ -2268,8 +2268,8 @@
         "id": "c3_e2",
         "digest": "d93eb066092e4cf065ceb8558b01fb802d82d3cec8a07db7afb00ec8945b5a07"
       },
-      "as_of": "2026-12-28T00:59:52.223829Z",
-      "trigger": "change:prices,results",
+      "as_of": "2026-12-28T10:00:28.937784Z",
+      "trigger": "schedule",
       "advised": {
         "gameweek": 18,
         "squad": [
