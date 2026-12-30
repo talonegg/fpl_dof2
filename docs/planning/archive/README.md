@@ -59,6 +59,15 @@ season as if played, rivals' moves and odds (R1.4.1, Drop B), built and verified
 | --- | --- |
 | [R1.4.0 UI redesign](R1.4.0/R1.4.0-ui-redesign.md) — WEB-03 … WEB-14, EXP-01, EXP-02, D-29, ORC-11 … ORC-15 | DL-95 to DL-97 |
 
+## R1.4.5 — two blends in shadow
+
+Two challengers built from Model A's parts, published as experiments, tagged 2026-12-24 and verified
+on `main` by 2026-12-30.
+
+| Plan | Main decisions |
+| --- | --- |
+| [R1.4.5 blends in shadow](R1.4.5/R1.4.5-blends-in-shadow.md) — BLEND-01 … BLEND-04 | DL-104 to DL-106 |
+
 ## Other planning documents
 
 | Document | What it was | Why archived |

@@ -24,7 +24,13 @@ length: walk-forward over backtest.training_seasons, then at least six live shad
 graded_by: both
 decision: open
 results: >
-  EXPLORATION, before the standing backtest graded it; no CI record yet. Local walk-forward of this
+  CI record ledger:experiments/20261229T221345Z-a556fcb7.json, 68 folds, paired with c3 and not with
+  a - Spearman +0.088 [+0.075, +0.102] where a has +0.077, top-N precision +0.064 [+0.040, +0.088]
+  where a has +0.053, MAE +0.023 [+0.011, +0.035] where a has -0.002. Better than a on both ranking
+  means and worse on MAE; the record gives no interval against a, so the falsifier's first test is
+  not settled by it. The same run's season simulation scored 58.9 points a gameweek against a's
+  55.0, +3.8 [+0.3, +7.3]. Live in shadow from R1.4.5, GW17 to GW22.
+  EXPLORATION, before the standing backtest graded it. Local walk-forward of this
   module, 2024/25 and 2025/26, GW5 to GW38, refitted every four gameweeks, 68 gameweeks. a_blend
   minus an A refitted the same way, mean per gameweek with 95% bootstrap interval - Spearman +0.013
   [+0.005, +0.020], points per player of its top 20 +0.26 [+0.09, +0.43], MAE over everyone -0.018

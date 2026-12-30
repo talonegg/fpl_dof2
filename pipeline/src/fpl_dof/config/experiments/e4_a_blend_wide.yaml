@@ -20,7 +20,14 @@ length: walk-forward over backtest.training_seasons, then at least six live shad
 graded_by: both
 decision: open
 results: >
-  EXPLORATION, before the standing backtest graded it; no CI record yet. Local walk-forward of this
+  CI record ledger:experiments/20261229T221345Z-a556fcb7.json, 68 folds, paired with c3 and not with
+  a_blend - Spearman +0.092 [+0.079, +0.105] where a_blend has +0.088, top-N precision +0.071
+  [+0.046, +0.094] where a_blend has +0.064, MAE +0.015 [+0.002, +0.028] where a_blend has +0.023.
+  Slightly ahead of a_blend on each mean; the record gives no interval between them. The same run's
+  season simulation went the other way, 56.6 points a gameweek against 58.9, -2.2 [-6.2, +1.8], so
+  the squad gain below did not carry over to a squad managed through a season. Live in shadow from
+  R1.4.5, GW17 to GW22.
+  EXPLORATION, before the standing backtest graded it. Local walk-forward of this
   module, 2024/25 and 2025/26, GW5 to GW38, refitted every four gameweeks, 68 gameweeks, mean per
   gameweek with 95% bootstrap interval. The rankings are close to a_blend's - Spearman +0.002
   [-0.001, +0.005], points per player of its top 20 -0.06 [-0.17, +0.06], MAE over everyone -0.004
