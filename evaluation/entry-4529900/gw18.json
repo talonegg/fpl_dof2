@@ -1,0 +1,1410 @@
+{
+  "gameweek": 18,
+  "season": "2026/27",
+  "evaluation_version": "4",
+  "evaluated_at": "2026-12-31T18:46:44.044865Z",
+  "run_id": "20261231T184644Z-79245cd1",
+  "entry_id": 4529900,
+  "log": {
+    "gameweek": 18,
+    "played": {
+      "squad": [
+        496,
+        332,
+        4,
+        115,
+        40,
+        426,
+        68,
+        124,
+        411,
+        106,
+        167,
+        109,
+        64,
+        279,
+        212
+      ],
+      "starting": [
+        496,
+        332,
+        4,
+        115,
+        40,
+        426,
+        68,
+        124,
+        411,
+        106,
+        167
+      ],
+      "bench_order": [
+        109,
+        64,
+        279,
+        212
+      ],
+      "captain": 426,
+      "vice_captain": 411
+    },
+    "score": {
+      "points": 89,
+      "total_points": 1096,
+      "rank": 300551,
+      "overall_rank": 1342028,
+      "points_on_bench": 2,
+      "transfers": 3,
+      "transfers_cost": 0
+    },
+    "chip": "3xc",
+    "advised": {
+      "run_id": "20261229T104928Z-c85589fc",
+      "recorded_at": "2026-12-29T10:49:28.051603Z",
+      "squad": [
+        4,
+        13,
+        64,
+        68,
+        106,
+        109,
+        115,
+        124,
+        167,
+        277,
+        332,
+        366,
+        411,
+        453,
+        496
+      ],
+      "starting": [
+        109,
+        115,
+        411,
+        453,
+        4,
+        277,
+        124,
+        366,
+        332,
+        13,
+        68
+      ],
+      "captain": 411,
+      "vice_captain": 4,
+      "expected_points": 43.884,
+      "transfers": 2,
+      "hit_points": 0,
+      "moves": [
+        {
+          "out": 40,
+          "in": 453
+        },
+        {
+          "out": 257,
+          "in": 277
+        }
+      ]
+    },
+    "reconciliation": {
+      "followed": false,
+      "divergences": [
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 13 was advised but not played",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 277 was advised but not played",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 366 was advised but not played",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 453 was advised but not played",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 40 was played but not advised",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 212 was played but not advised",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 279 was played but not advised",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "squad",
+          "status": "unexplained",
+          "message": "squad: player 426 was played but not advised",
+          "advised": [
+            4,
+            13,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            277,
+            332,
+            366,
+            411,
+            453,
+            496
+          ],
+          "played": [
+            4,
+            40,
+            64,
+            68,
+            106,
+            109,
+            115,
+            124,
+            167,
+            212,
+            279,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 13 was advised but not played",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 109 was advised but not played",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 277 was advised but not played",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 366 was advised but not played",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 453 was advised but not played",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 40 was played but not advised",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 106 was played but not advised",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 167 was played but not advised",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 426 was played but not advised",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "starting",
+          "status": "unexplained",
+          "message": "starting: player 496 was played but not advised",
+          "advised": [
+            4,
+            13,
+            68,
+            109,
+            115,
+            124,
+            277,
+            332,
+            366,
+            411,
+            453
+          ],
+          "played": [
+            4,
+            40,
+            68,
+            106,
+            115,
+            124,
+            167,
+            332,
+            411,
+            426,
+            496
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "captain",
+          "status": "unexplained",
+          "message": "captain: advised 411, played 426",
+          "advised": [
+            411
+          ],
+          "played": [
+            426
+          ],
+          "reason": ""
+        },
+        {
+          "kind": "vice_captain",
+          "status": "unexplained",
+          "message": "vice_captain: advised 4, played 411",
+          "advised": [
+            4
+          ],
+          "played": [
+            411
+          ],
+          "reason": ""
+        }
+      ]
+    },
+    "hindsight": {
+      "rankings": [
+        {
+          "model_name": "played",
+          "rank": 1,
+          "score": {
+            "final_starting": [
+              496,
+              332,
+              4,
+              115,
+              40,
+              426,
+              68,
+              124,
+              411,
+              106,
+              167
+            ],
+            "points_before_hits": 89,
+            "hit_points": 0,
+            "net_points": 89,
+            "captain_id": 426,
+            "vice_used": false,
+            "armband_points": 24,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 0.0,
+            "prediction_delta": 89.0
+          }
+        },
+        {
+          "model_name": "c1",
+          "rank": 2,
+          "score": {
+            "final_starting": [
+              411,
+              106,
+              4,
+              60,
+              156,
+              40,
+              366,
+              68,
+              124,
+              332,
+              109
+            ],
+            "points_before_hits": 76,
+            "hit_points": 0,
+            "net_points": 76,
+            "captain_id": 411,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [
+              332
+            ],
+            "autosubs_out": [
+              64
+            ],
+            "expected_points": 58.793,
+            "prediction_delta": 17.21
+          }
+        },
+        {
+          "model_name": "a_blend_wide",
+          "rank": 3,
+          "score": {
+            "final_starting": [
+              411,
+              453,
+              40,
+              4,
+              334,
+              124,
+              13,
+              68,
+              106,
+              109,
+              115
+            ],
+            "points_before_hits": 70,
+            "hit_points": 0,
+            "net_points": 70,
+            "captain_id": 411,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 55.888,
+            "prediction_delta": 14.11
+          }
+        },
+        {
+          "model_name": "a",
+          "rank": 4,
+          "score": {
+            "final_starting": [
+              411,
+              40,
+              334,
+              156,
+              106,
+              68,
+              124,
+              4,
+              167,
+              115,
+              109
+            ],
+            "points_before_hits": 63,
+            "hit_points": 0,
+            "net_points": 63,
+            "captain_id": 411,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 58.564,
+            "prediction_delta": 4.44
+          }
+        },
+        {
+          "model_name": "c3_e2",
+          "rank": 5,
+          "score": {
+            "final_starting": [
+              109,
+              411,
+              115,
+              453,
+              166,
+              4,
+              124,
+              366,
+              332,
+              68,
+              13
+            ],
+            "points_before_hits": 63,
+            "hit_points": 0,
+            "net_points": 63,
+            "captain_id": 411,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 41.76,
+            "prediction_delta": 21.24
+          }
+        },
+        {
+          "model_name": "engine",
+          "rank": 6,
+          "score": {
+            "final_starting": [
+              109,
+              115,
+              411,
+              453,
+              4,
+              87,
+              124,
+              366,
+              332,
+              13,
+              68
+            ],
+            "points_before_hits": 63,
+            "hit_points": 0,
+            "net_points": 63,
+            "captain_id": 109,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 44.671,
+            "prediction_delta": 18.33
+          }
+        },
+        {
+          "model_name": "c3",
+          "rank": 7,
+          "score": {
+            "final_starting": [
+              109,
+              115,
+              411,
+              453,
+              4,
+              277,
+              124,
+              366,
+              332,
+              13,
+              68
+            ],
+            "points_before_hits": 62,
+            "hit_points": 0,
+            "net_points": 62,
+            "captain_id": 411,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 43.884,
+            "prediction_delta": 18.12
+          }
+        },
+        {
+          "model_name": "a_blend",
+          "rank": 8,
+          "score": {
+            "final_starting": [
+              411,
+              40,
+              156,
+              334,
+              4,
+              106,
+              68,
+              13,
+              124,
+              109,
+              115
+            ],
+            "points_before_hits": 58,
+            "hit_points": 0,
+            "net_points": 58,
+            "captain_id": 411,
+            "vice_used": false,
+            "armband_points": 4,
+            "autosubs_in": [],
+            "autosubs_out": [],
+            "expected_points": 56.17,
+            "prediction_delta": 1.83
+          }
+        }
+      ],
+      "optimal": {
+        "gameweek": 18,
+        "baseline_roll": {
+          "transfers_count": 0,
+          "moves": [],
+          "starting": [
+            40,
+            366,
+            106,
+            332,
+            167,
+            257,
+            124,
+            496,
+            4,
+            13,
+            411
+          ],
+          "captain_id": 40,
+          "captain_name": "Rogers",
+          "points_before_hits": 103,
+          "hit_points": 0,
+          "net_points": 103,
+          "gain_over_roll": 0.0
+        },
+        "optimal_single": {
+          "transfers_count": 1,
+          "moves": [
+            {
+              "player_out_id": 68,
+              "player_out_name": "Tavernier",
+              "player_in_id": 159,
+              "player_in_name": "Caicedo",
+              "selling_price": 6.4,
+              "buying_price": 5.3
+            }
+          ],
+          "starting": [
+            40,
+            366,
+            106,
+            159,
+            332,
+            167,
+            257,
+            124,
+            496,
+            13,
+            115
+          ],
+          "captain_id": 40,
+          "captain_name": "Rogers",
+          "points_before_hits": 116,
+          "hit_points": 0,
+          "net_points": 116,
+          "gain_over_roll": 13.0
+        },
+        "optimal_overall": {
+          "transfers_count": 2,
+          "moves": [
+            {
+              "player_out_id": 13,
+              "player_out_name": "Rice",
+              "player_in_id": 159,
+              "player_in_name": "Caicedo",
+              "selling_price": 7.4,
+              "buying_price": 5.3
+            },
+            {
+              "player_out_id": 68,
+              "player_out_name": "Tavernier",
+              "player_in_id": 453,
+              "player_in_name": "Barnes",
+              "selling_price": 6.4,
+              "buying_price": 6.7
+            }
+          ],
+          "starting": [
+            40,
+            366,
+            106,
+            159,
+            453,
+            332,
+            167,
+            257,
+            124,
+            496,
+            115
+          ],
+          "captain_id": 40,
+          "captain_name": "Rogers",
+          "points_before_hits": 129,
+          "hit_points": 0,
+          "net_points": 129,
+          "gain_over_roll": 26.0
+        },
+        "all_options": [
+          {
+            "transfers_count": 0,
+            "moves": [],
+            "starting": [
+              40,
+              366,
+              106,
+              332,
+              167,
+              257,
+              124,
+              496,
+              4,
+              13,
+              411
+            ],
+            "captain_id": 40,
+            "captain_name": "Rogers",
+            "points_before_hits": 103,
+            "hit_points": 0,
+            "net_points": 103,
+            "gain_over_roll": 0.0
+          },
+          {
+            "transfers_count": 1,
+            "moves": [
+              {
+                "player_out_id": 68,
+                "player_out_name": "Tavernier",
+                "player_in_id": 159,
+                "player_in_name": "Caicedo",
+                "selling_price": 6.4,
+                "buying_price": 5.3
+              }
+            ],
+            "starting": [
+              40,
+              366,
+              106,
+              159,
+              332,
+              167,
+              257,
+              124,
+              496,
+              13,
+              115
+            ],
+            "captain_id": 40,
+            "captain_name": "Rogers",
+            "points_before_hits": 116,
+            "hit_points": 0,
+            "net_points": 116,
+            "gain_over_roll": 13.0
+          },
+          {
+            "transfers_count": 2,
+            "moves": [
+              {
+                "player_out_id": 13,
+                "player_out_name": "Rice",
+                "player_in_id": 159,
+                "player_in_name": "Caicedo",
+                "selling_price": 7.4,
+                "buying_price": 5.3
+              },
+              {
+                "player_out_id": 68,
+                "player_out_name": "Tavernier",
+                "player_in_id": 453,
+                "player_in_name": "Barnes",
+                "selling_price": 6.4,
+                "buying_price": 6.7
+              }
+            ],
+            "starting": [
+              40,
+              366,
+              106,
+              159,
+              453,
+              332,
+              167,
+              257,
+              124,
+              496,
+              115
+            ],
+            "captain_id": 40,
+            "captain_name": "Rogers",
+            "points_before_hits": 129,
+            "hit_points": 0,
+            "net_points": 129,
+            "gain_over_roll": 26.0
+          }
+        ]
+      },
+      "diagnostics": [
+        {
+          "player_id": 40,
+          "player_name": "Rogers",
+          "role": "captain",
+          "actual_points": 16,
+          "category": "captaincy_trap",
+          "explanation": "Rogers scored 16 pts as optimal captain. Models played, c3, a, c1, engine, a_blend, a_blend_wide, c3_e2 backed alternative captains who scored less.",
+          "models_xp": {
+            "a": 4.8,
+            "a_blend": 4.86,
+            "a_blend_wide": 4.9,
+            "c1": 4.52,
+            "c3": 2.45,
+            "c3_e2": 2.44,
+            "engine": 2.45
+          },
+          "models_trapped": [
+            "played",
+            "c3",
+            "a",
+            "c1",
+            "engine",
+            "a_blend",
+            "a_blend_wide",
+            "c3_e2"
+          ],
+          "underlying_points": 5.71
+        },
+        {
+          "player_id": 159,
+          "player_name": "Caicedo",
+          "role": "transfer_in",
+          "actual_points": 15,
+          "category": "high_variance_outlier",
+          "explanation": "Caicedo hauled with 15 pts despite modest expectations across all models (max 3.6 xP).",
+          "models_xp": {
+            "a": 2.9,
+            "a_blend": 3.56,
+            "a_blend_wide": 3.35,
+            "c1": 2.7,
+            "c3": 1.71,
+            "c3_e2": 1.7,
+            "engine": 1.71
+          },
+          "models_trapped": [],
+          "underlying_points": 5.9
+        },
+        {
+          "player_id": 453,
+          "player_name": "Barnes",
+          "role": "transfer_in",
+          "actual_points": 15,
+          "category": "model_blindspot",
+          "explanation": "Barnes hauled with 15 pts. Some models projected high upside (5.0 xP) while others discounted the player.",
+          "models_xp": {
+            "a": 4.09,
+            "a_blend": 4.65,
+            "a_blend_wide": 5.01,
+            "c1": 4.15,
+            "c3": 3.99,
+            "c3_e2": 3.96,
+            "engine": 3.99
+          },
+          "models_trapped": [],
+          "underlying_points": 9.06
+        }
+      ]
+    }
+  },
+  "strategies": {
+    "a": {
+      "actual": {
+        "points": 63.0,
+        "points_before_hits": 63.0,
+        "hit_points": 0.0,
+        "n_autosubs": 0,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 52.84,
+        "forecast_error": 5.72,
+        "luck": 10.16
+      },
+      "xp_accuracy": {
+        "mae": 1.0886,
+        "bias": -0.1839,
+        "players": 691
+      }
+    },
+    "a_blend": {
+      "actual": {
+        "points": 58.0,
+        "points_before_hits": 58.0,
+        "hit_points": 0.0,
+        "n_autosubs": 0,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 51.19,
+        "forecast_error": 4.98,
+        "luck": 6.81
+      },
+      "xp_accuracy": {
+        "mae": 1.0769,
+        "bias": -0.144,
+        "players": 691
+      }
+    },
+    "a_blend_wide": {
+      "actual": {
+        "points": 70.0,
+        "points_before_hits": 70.0,
+        "hit_points": 0.0,
+        "n_autosubs": 0,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 54.2,
+        "forecast_error": 1.69,
+        "luck": 15.8
+      },
+      "xp_accuracy": {
+        "mae": 1.0851,
+        "bias": -0.1162,
+        "players": 691
+      }
+    },
+    "c1": {
+      "actual": {
+        "points": 76.0,
+        "points_before_hits": 76.0,
+        "hit_points": 0.0,
+        "n_autosubs": 1,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 59.36,
+        "forecast_error": -0.57,
+        "luck": 16.64
+      },
+      "xp_accuracy": {
+        "mae": 1.0834,
+        "bias": -0.1799,
+        "players": 691
+      }
+    },
+    "c3": {
+      "actual": {
+        "points": 62.0,
+        "points_before_hits": 62.0,
+        "hit_points": 0.0,
+        "n_autosubs": 0,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 54.02,
+        "forecast_error": -10.13,
+        "luck": 7.98
+      },
+      "xp_accuracy": {
+        "mae": 1.0907,
+        "bias": -0.3632,
+        "players": 691
+      }
+    },
+    "c3_e2": {
+      "actual": {
+        "points": 63.0,
+        "points_before_hits": 63.0,
+        "hit_points": 0.0,
+        "n_autosubs": 0,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 56.03,
+        "forecast_error": -14.27,
+        "luck": 6.97
+      },
+      "xp_accuracy": {
+        "mae": 1.0864,
+        "bias": -0.3675,
+        "players": 691
+      }
+    },
+    "engine": {
+      "actual": {
+        "points": 63.0,
+        "points_before_hits": 63.0,
+        "hit_points": 0.0,
+        "n_autosubs": 0,
+        "vice_used": false,
+        "armband_points": 4.0,
+        "underlying_points": 54.33,
+        "forecast_error": -9.66,
+        "luck": 8.67
+      },
+      "xp_accuracy": {
+        "mae": 1.1004,
+        "bias": -0.3216,
+        "players": 691
+      }
+    }
+  }
+}
