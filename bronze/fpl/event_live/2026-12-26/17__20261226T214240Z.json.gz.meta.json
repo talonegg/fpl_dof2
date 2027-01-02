@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "event_live",
+  "key": "17",
+  "url": "https://fantasy.premierleague.com/api/event/17/live/",
+  "http_status": 200,
+  "fetched_at": "2026-12-26T21:42:40.169287Z",
+  "sha256": "fbca94cdd6c2c8dae17f9a14a2fb0edffaaf27fdb2fe56f8d32de9d8290ec565",
+  "bytes": 513059,
+  "content_encoding": "gzip",
+  "run_id": "20261226T214240Z-4269ed27",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}

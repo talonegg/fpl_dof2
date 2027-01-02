@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "entry_history",
+  "key": "3363898",
+  "url": "https://fantasy.premierleague.com/api/entry/3363898/history/",
+  "http_status": 200,
+  "fetched_at": "2026-12-13T16:13:33.880376Z",
+  "sha256": "230d717124a16a07c7c96c1417a45497b6503138abd6c21efeb00444b9319584",
+  "bytes": 4145,
+  "content_encoding": "gzip",
+  "run_id": "20261213T161333Z-24dcf145",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}

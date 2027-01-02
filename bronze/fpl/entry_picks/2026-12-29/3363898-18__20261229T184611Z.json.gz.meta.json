@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "entry_picks",
+  "key": "3363898-18",
+  "url": "https://fantasy.premierleague.com/api/entry/3363898/event/18/picks/",
+  "http_status": 200,
+  "fetched_at": "2026-12-29T18:46:11.487815Z",
+  "sha256": "c6cd574b221f4c67c5cac179218e5ba3daf2a6bc484d87f4cb68853242d89a1d",
+  "bytes": 1859,
+  "content_encoding": "gzip",
+  "run_id": "20261229T184611Z-de2de1d3",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}

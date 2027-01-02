@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "league_standings",
+  "key": "1656895",
+  "url": "https://fantasy.premierleague.com/api/leagues-classic/1656895/standings/",
+  "http_status": 200,
+  "fetched_at": "2026-12-31T09:37:01.643177Z",
+  "sha256": "bb031474be1c11d4e20adfff5dd5d945c6ebb1af7e9663dc02633e859673dbfd",
+  "bytes": 2891,
+  "content_encoding": "gzip",
+  "run_id": "20261231T093701Z-a8052881",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}

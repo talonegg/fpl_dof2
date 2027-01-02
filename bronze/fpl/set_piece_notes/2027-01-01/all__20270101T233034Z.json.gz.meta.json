@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "set_piece_notes",
+  "key": "all",
+  "url": "https://fantasy.premierleague.com/api/team/set-piece-notes/",
+  "http_status": 200,
+  "fetched_at": "2027-01-01T23:30:34.820146Z",
+  "sha256": "1124741e207f9e71ce7a0a9e5244097c20e06a43457a9c5c3a1d1eaa072a23c0",
+  "bytes": 2320,
+  "content_encoding": "gzip",
+  "run_id": "20270101T233034Z-3ef6c242",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}

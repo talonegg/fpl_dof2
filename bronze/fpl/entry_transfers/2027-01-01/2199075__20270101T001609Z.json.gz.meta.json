@@ -1,0 +1,18 @@
+{
+  "source": "fpl",
+  "source_version": "1",
+  "resource": "entry_transfers",
+  "key": "2199075",
+  "url": "https://fantasy.premierleague.com/api/entry/2199075/transfers/",
+  "http_status": 200,
+  "fetched_at": "2027-01-01T00:16:09.747845Z",
+  "sha256": "eb2b11434fb31c13d89c53b9f8a9022c83deeffe5cfe3ec61a58e4693e9df1a7",
+  "bytes": 4434,
+  "content_encoding": "gzip",
+  "run_id": "20270101T001609Z-6641e605",
+  "immutable": false,
+  "retain": false,
+  "etag": null,
+  "last_modified": null,
+  "quarantine_reason": null
+}
